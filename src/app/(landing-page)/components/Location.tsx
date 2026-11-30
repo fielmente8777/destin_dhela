@@ -25,14 +25,14 @@ export const Location: React.FC<Props> = ({ data }) => {
         </p>
 
         <h2
-          className="mt-[16px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl text-primary leading-tight"
+          className="mt-[16px] heading-h2 [&_span]:!whitespace-normal font-varela font-normal capitalize text-2xl sm:text-4xl text-primary leading-tight"
           dangerouslySetInnerHTML={{ __html: data.heading }}
         />
       </div>
 
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-8 sm:gap-10 lg:gap-12 xl:gap-[76px]">
+      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-12">
         {/* Details & Actions */}
-        <div className="w-full lg:w-[596px] lg:max-w-[596px] flex flex-col order-2 lg:order-1">
+        <div className="w-full min-w-0 flex flex-col order-2 lg:order-1">
           {/* Desktop Header */}
           <div className="hidden lg:flex flex-col">
             <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-tertiary font-normal font-dm-sans">
@@ -40,7 +40,7 @@ export const Location: React.FC<Props> = ({ data }) => {
             </p>
 
             <h2
-              className="mt-[16px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-primary leading-tight lg:leading-[48px]"
+              className="mt-[16px] heading-h2 [&_span]:!whitespace-normal font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-primary leading-tight lg:leading-[48px]"
               dangerouslySetInnerHTML={{ __html: data.heading }}
             />
 
@@ -57,11 +57,14 @@ export const Location: React.FC<Props> = ({ data }) => {
           {/* Distance Matrix */}
           <div className="mt-6 lg:mt-[41px] border-y-[0.8px] divide-y-[0.8px] border-sand-border divide-sand-border">
             {data.matrix.map((row, idx) => (
-              <div key={idx} className="flex items-center justify-between pt-[14px] pb-[15px]">
+              <div
+                key={idx}
+                className="flex items-center justify-between gap-4 pt-[14px] pb-[15px]"
+              >
                 <span className="font-dm-sans font-normal text-[16px] leading-[24px] text-body-text">
                   {row.place}
                 </span>
-                <span className="font-dm-sans font-normal text-[16px] leading-[24px] text-tertiary">
+                <span className="font-dm-sans font-normal text-[16px] leading-[24px] text-tertiary shrink-0">
                   {row.distance}
                 </span>
               </div>
@@ -75,7 +78,7 @@ export const Location: React.FC<Props> = ({ data }) => {
         </div>
 
         {/* Map */}
-        <div className="relative w-full lg:flex-1 max-w-[648px] h-[300px] sm:h-[450px] lg:h-[600px] rounded-[8px] overflow-hidden shadow-sm border border-sand-border bg-[#E8E6DF] order-1 lg:order-2">
+        <div className="relative w-full min-w-0 h-[300px] sm:h-[450px] lg:h-[600px] rounded-[8px] overflow-hidden shadow-sm border border-sand-border bg-[#E8E6DF] order-1 lg:order-2">
           <iframe
             title="Destinn Dhela Google Map Location"
             src={contact.mapUrl}

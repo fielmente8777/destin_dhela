@@ -11,6 +11,7 @@ import { Dining } from "./(landing-page)/components/Dining";
 import { Location } from "./(landing-page)/components/Location";
 import { Gallery } from "./(landing-page)/components/Gallery";
 import { Faqs } from "./(landing-page)/components/Faqs";
+import { Reviews } from "./(landing-page)/components/Reviews";
 import LandingFooter from "../components/footer/LandingFooter";
 
 export default function LandingPage() {
@@ -20,29 +21,28 @@ export default function LandingPage() {
         {/* Hero Banner */}
         <ImageB hero={landingPageData.hero} />
 
-        {/* Sliding Title */}
-        <SlidingTitle items={landingPageData.step} />
-
         {/* Booking Form */}
         <SectionWithContainer
           defaultPadding={false}
-          sectionClassName="bg-[#607839] border-t border-[#607839]"
-          containerClassName="pt-[24px] pb-[24px] flex flex-col justify-center items-center gap-[20px]"
+          sectionClassName="relative z-30 -mt-12 pb-4 sm:-mt-14 sm:pb-6"
+          containerClassName="flex flex-col"
         >
-          <div id="form" className="w-full flex justify-center">
+          <div
+            id="form"
+            className="w-full rounded-t-[24px] bg-white p-4 shadow-[0_-8px_35px_rgba(0,0,0,0.06)] sm:p-5"
+          >
             <Form1 />
           </div>
           <p
-            className="font-open-sans font-normal text-[14px] leading-[16px] text-white text-center max-w-3xl mx-auto"
+            className="rounded-b-[24px] bg-gradient-to-r from-[#fff0df] to-[#f4dcdf] px-5 py-4 text-center font-open-sans text-sm leading-6 text-tertiary sm:text-base"
             dangerouslySetInnerHTML={{ __html: landingPageData.hero.benefits }}
           />
         </SectionWithContainer>
 
+        <SlidingTitle items={landingPageData.step} />
+
         {/* About */}
         <About data={landingPageData.about} />
-
-        {/* Sliding Title */}
-        <SlidingTitle items={landingPageData.step} />
 
         {/* Accommodation */}
         <Room data={landingPageData.accommodation} />
@@ -62,11 +62,16 @@ export default function LandingPage() {
         {/* Gallery */}
         <Gallery data={landingPageData.gallery} />
 
+        <Reviews />
+
         {/* FAQs */}
         <Faqs data={landingPageData.faqs} />
 
         {/* Footer */}
-        <LandingFooter data={landingPageData.contact} heroLogo={landingPageData.hero.logo} />
+        <LandingFooter
+          data={landingPageData.contact}
+          heroLogo={landingPageData.hero.logo}
+        />
       </main>
     </div>
   );

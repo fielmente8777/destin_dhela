@@ -94,7 +94,7 @@ export const LandingFooter: React.FC<Props> = ({
                 href={`tel:${phone.replace(/[\s-]/g, "")}`}
                 className="font-dm-sans font-normal text-[18px] leading-[26px] text-body-text hover:text-primary transition-colors"
               >
-                Call: {phone}
+                {phone}
               </Link>
             </div>
             <div className="flex items-center gap-2">
@@ -105,7 +105,7 @@ export const LandingFooter: React.FC<Props> = ({
                 href={`mailto:${contact.email}`}
                 className="font-dm-sans font-normal text-[18px] leading-[26px] text-body-text hover:text-primary transition-colors"
               >
-                Email: {contact.email}
+                {contact.email}
               </Link>
             </div>
           </div>

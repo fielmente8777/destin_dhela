@@ -4,7 +4,12 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { DiningProps } from "./pagedata";
 import SectionActionButtons from "@/src/components/buttons/SectionActionButtons";
-import { ForkIcon, CharmIcon, BtnNextIcon, BtnPrevIcon } from "@/src/utils/icons";
+import {
+  ForkIcon,
+  CharmIcon,
+  BtnNextIcon,
+  BtnPrevIcon,
+} from "@/src/utils/icons";
 import { SectionWithContainer } from "@/src/components/sectionComponants";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
@@ -25,8 +30,8 @@ export const Dining: React.FC<Props> = ({ data }) => {
     data.images && data.images.length > 0
       ? data.images
       : data.image
-      ? [data.image, "/new/rooftop.webp"]
-      : ["/new/restaurant.webp", "/new/rooftop.webp"];
+        ? [data.image, "/new/rooftop.webp"]
+        : ["/new/restaurant.webp", "/new/rooftop.webp"];
 
   return (
     <SectionWithContainer
@@ -47,9 +52,9 @@ export const Dining: React.FC<Props> = ({ data }) => {
         />
       </div>
 
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-8 sm:gap-10 lg:gap-[76px]">
+      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-12">
         {/* Details & Actions */}
-        <div className="w-full lg:w-[596px] shrink-0 flex flex-col order-2 lg:order-1">
+        <div className="w-full min-w-0 flex flex-col order-2 lg:order-1">
           {/* Desktop Header */}
           <div className="hidden lg:flex flex-col">
             <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-tertiary font-normal font-dm-sans">
@@ -76,7 +81,7 @@ export const Dining: React.FC<Props> = ({ data }) => {
             {data.outlets.map((outlet, idx) => (
               <div
                 key={idx}
-                className={`w-full sm:w-[284px] sm:h-[258px] pt-[27px] border-t-2 flex flex-col ${
+                className={`w-full min-w-0 sm:flex-1 pt-[27px] border-t-2 flex flex-col ${
                   outlet.type === "dining"
                     ? "border-primary"
                     : "border-secondary"
@@ -89,9 +94,7 @@ export const Dining: React.FC<Props> = ({ data }) => {
 
                 <h3
                   className={`mt-[28px] font-varela font-normal text-[24px] leading-[32px] capitalize ${
-                    outlet.type === "dining"
-                      ? "text-primary"
-                      : "text-dark-main"
+                    outlet.type === "dining" ? "text-primary" : "text-dark-main"
                   }`}
                 >
                   {outlet.title}
@@ -99,7 +102,7 @@ export const Dining: React.FC<Props> = ({ data }) => {
                 <p className="mt-[8px] font-dm-sans font-normal italic text-[14px] leading-[20px] text-tertiary">
                   {outlet.subtitle}
                 </p>
-                <p className="mt-[21px] font-inter font-normal not-italic text-[12.9px] leading-[20px] text-body-light">
+                <p className="mt-[21px] font-inter font-normal not-italic text-[14px] leading-[20px] text-body-light">
                   {outlet.description}
                 </p>
               </div>
@@ -113,7 +116,7 @@ export const Dining: React.FC<Props> = ({ data }) => {
         </div>
 
         {/* Dining Image Slider */}
-        <div className="relative w-full max-w-[648px] lg:w-[648px] shrink-0 h-[320px] sm:h-[460px] lg:h-[655px] rounded-[8px] overflow-hidden shadow-sm order-1 lg:order-2 group">
+        <div className="relative w-full min-w-0 h-[320px] sm:h-[460px] lg:h-[655px] rounded-[8px] overflow-hidden shadow-sm order-1 lg:order-2 group">
           <Swiper
             modules={[Navigation, Autoplay]}
             slidesPerView={1}
@@ -134,6 +137,7 @@ export const Dining: React.FC<Props> = ({ data }) => {
                   src={img}
                   alt={`Dining at Destinn Dhela ${idx + 1}`}
                   fill
+                  sizes="(max-width: 1023px) 100vw, 50vw"
                   className="object-cover object-center rounded-[8px]"
                   priority={idx === 0}
                 />
@@ -191,4 +195,3 @@ export const Dining: React.FC<Props> = ({ data }) => {
 };
 
 export default Dining;
-

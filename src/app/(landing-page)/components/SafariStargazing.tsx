@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import { SafariStargazingProps } from "./pagedata";
@@ -29,9 +27,9 @@ export const SafariStargazing: React.FC<Props> = ({ data }) => {
         />
       </div>
 
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-8 sm:gap-10 lg:gap-[52px]">
+      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-12">
         {/* Itinerary */}
-        <div className="w-full max-w-[596px] lg:w-[596px] shrink-0 flex flex-col order-2 lg:order-1">
+        <div className="w-full min-w-0 flex flex-col order-2 lg:order-1">
           {/* Desktop Header */}
           <div className="hidden lg:block">
             <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#B58A4A] font-normal font-dm-sans">
@@ -68,12 +66,13 @@ export const SafariStargazing: React.FC<Props> = ({ data }) => {
         </div>
 
         {/* Image */}
-        <div className="w-full max-w-[672px] lg:w-[672px] shrink-0 flex justify-center order-1 lg:order-2">
+        <div className="w-full min-w-0 flex justify-center order-1 lg:order-2">
           <div className="relative w-full h-[360px] sm:h-[480px] lg:h-[666px] rounded-[8px] overflow-hidden shadow-xl">
             <Image
               src={data.image}
               alt="Corbett Retreat Experience"
               fill
+              sizes="(max-width: 1023px) 100vw, 50vw"
               className="object-cover object-center rounded-[8px]"
             />
           </div>
