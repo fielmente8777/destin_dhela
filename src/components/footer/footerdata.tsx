@@ -31,10 +31,10 @@ export const footerData: FooterData = {
     {
       title: "Contact",
       links: [
-        {
-          label: `${contact.phone[0]}`,
-          href: `tel:${contact.phone[0]?.replace(/[\s-]/g, "") || ""}`,
-        },
+        ...contact.phone.map((phone) => ({
+          label: phone,
+          href: `tel:${phone.replace(/[\s-]/g, "")}`,
+        })),
 
         {
           label: `${contact.email}`,

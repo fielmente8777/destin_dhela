@@ -18,7 +18,9 @@ export const LandingFooter: React.FC<Props> = ({
   data,
   heroLogo = "/dd/Logo1.jpeg",
 }) => {
-  const phone = data?.phone || defaultContact.phone[0];
+  const phones = Array.from(
+    new Set([data?.phone || defaultContact.phone[0], ...defaultContact.phone]),
+  );
   const email = data?.email || defaultContact.email;
   const address = data?.location || defaultContact.address;
 
@@ -86,16 +88,23 @@ export const LandingFooter: React.FC<Props> = ({
             Contact
           </p>
           <div className="mt-[12px] space-y-1 text-body-text font-dm-sans">
-            <div className="flex items-center gap-2">
+            <div className="flex items-start gap-2">
               <span className="text-primary shrink-0">
                 <PhoneIcon />
               </span>
-              <Link
-                href={`tel:${phone.replace(/[\s-]/g, "")}`}
-                className="font-dm-sans font-normal text-[18px] leading-[26px] text-body-text hover:text-primary transition-colors"
-              >
-                {phone}
-              </Link>
+              <div className="flex flex-wrap gap-x-1 font-dm-sans font-normal text-[18px] leading-[26px] text-body-text">
+                {phones.map((phone, index) => (
+                  <span key={phone} className="whitespace-nowrap">
+                    <Link
+                      href={`tel:${phone.replace(/[\s-]/g, "")}`}
+                      className="hover:text-primary transition-colors"
+                    >
+                      {phone}
+                    </Link>
+                    {index < phones.length - 1 ? "," : null}
+                  </span>
+                ))}
+              </div>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-primary shrink-0">
