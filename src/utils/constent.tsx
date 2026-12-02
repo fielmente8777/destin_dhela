@@ -10,7 +10,7 @@ export const contact = {
   email: "destinndhellaretreat@gmail.com",
   mapUrl:
     "https://maps.google.com/maps?q=Destinn+Dhela+Retreat+Village+Himmatpur+Dotiyal+Dhela+Road+Ramnagar+Disst+Nainital+Uttarakhand+244715&t=&z=14&ie=UTF8&iwloc=&output=embed",
-  phone: ["+91 92582 14866"],
+  phone: ["+91 92582 14866", "+91 92582 34040"],
   address:
     "Village Himmatpur Dotiyal, Dhela Road Ramnagar, Disst Nainital, Uttarakhand 244715",
   addressLink:
