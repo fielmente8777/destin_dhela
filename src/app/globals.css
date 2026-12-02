@@ -339,8 +339,6 @@ html {
 }
 .signature-experience {
   width: 100%;
-  max-width: 1296px;
-  margin-inline: auto;
   height: 480px;
 }
 .signature-experience-fade {

@@ -125,16 +125,24 @@ export interface LandingPageDataProps {
 }
 
 export const landingPageData: LandingPageDataProps = {
-  offer: [
-    "Direct Booking Offer: Save 15% + Free Breakfast",
-  ],
+  offer: ["Direct Booking Offer: Save 15% + Free Breakfast"],
   hero: {
     logo: "/dd/Logo1.jpeg",
     tag: "DESTINN DHELA RETREAT BY JUNGLE DIARIES · JIM CORBETT",
-    title: "Your Complete <br class=\"block sm:hidden\" /><span class=\"italic font-fraunces font-bold\">Corbett</span><br class=\"hidden sm:block\" /> Getaway",
-    description: "Green mornings, safari days, rooftop swims and star filled nights at a<br class=\"hidden sm:inline\" /> comfortable retreat made for time together.",
-    benefits: "Save 15% when you book direct · Free cancellation on most dates*",
-    images: ["/new/banner1.webp", "/new/banner2.webp", "/new/banner3.webp", "/new/banner4.webp", "/new/banner5.webp"],
+    title:
+      'Your Complete <br class="block sm:hidden" /><span class="italic font-fraunces font-bold">Corbett</span><br class="hidden sm:block" /> Getaway',
+    description:
+      'Green mornings, safari days, rooftop swims and star filled nights at a<br class="hidden sm:inline" /> comfortable retreat made for time together.',
+    benefits:
+      "Save 15% when you book direct · Free cancellation on most dates*",
+    images: [
+      "/new/banner1.webp",
+      "/new/banner2.webp",
+      "/new/banner3.webp",
+      "/new/fac (1) (1)_11zon.jpg",
+      "/new/IMG-20261019-WA0046_11zon.jpg",
+      "/new/rt (5)_11zon.jpg",
+    ],
   },
   step: [
     { title: "450 sq. ft. Spacious Rooms" },
@@ -152,24 +160,28 @@ export const landingPageData: LandingPageDataProps = {
       {
         icon: <SettleIcon />,
         title: "Space To Settle In",
-        description: "Approximately 450 sq. ft. rooms, private balconies and lush green surroundings.",
+        description:
+          "Approximately 450 sq. ft. rooms, private balconies and lush green surroundings.",
       },
       {
         icon: <TreeIcon />,
         title: "Life Above The Trees",
-        description: "An infinity pool and Jim's Sky Grill with expansive rooftop views.",
+        description:
+          "An infinity pool and Jim's Sky Grill with expansive rooftop views.",
       },
       {
         icon: <StarIcon />,
         title: "More Than A Room",
-        description: "Dining, games, garden time and stargazing make the retreat part of the journey.",
+        description:
+          "Dining, games, garden time and stargazing make the retreat part of the journey.",
       },
     ],
   },
   accommodation: {
     tag: "ACCOMMODATION",
     heading: "Room To Actually Settle In",
-    subtext: "Fourteen rooms, kept deliberately spacious, so a Corbett stay doesn't feel like a stopover between safaris.",
+    subtext:
+      "Fourteen rooms, kept deliberately spacious, so a Corbett stay doesn't feel like a stopover between safaris.",
     bullets: [
       "Private balcony with forest-facing views",
       "Modern, contemporary bathrooms",
@@ -182,33 +194,44 @@ export const landingPageData: LandingPageDataProps = {
       "/new/room2.webp",
       "/new/interior.webp",
       "/new/exterior.webp",
+
+      "/new/DSC02648-Edit_11zon.jpg",
+      "/new/DSC02777-Edbit_11zon.jpg",
+      "/new/DSC02884-Edit_11zon.jpg",
+      "/new/r2 copy_11zon.jpg",
       "/new/bathroom.webp",
+      "/new/DSC02673-Edit_11zon.jpg",
+      "/new/DSC02851-Edit_11zon.jpg",
     ],
   },
   safariStargazing: {
     tag: "FROM SAFARI TO STARGAZING",
     heading: "A Full Day Of Corbett, All<br />In One Stay.",
-    image: "/new/garden.webp",
+    image: "/new/rt (5)_11zon.jpg",
     steps: [
       {
         step: "01",
         title: "Explore",
-        description: "Reach the Destinn Dhela Safari Entrance Gate in approximately 20 minutes.",
+        description:
+          "Reach the Destinn Dhela Safari Entrance Gate in approximately 20 minutes.",
       },
       {
         step: "02",
         title: "Unwind",
-        description: "Return for a rooftop swim and green views across the landscape.",
+        description:
+          "Return for a rooftop swim and green views across the landscape.",
       },
       {
         step: "03",
         title: "Gather",
-        description: "Share Kumaoni favourites, multi-cuisine comfort or an evening at the Sky Grill.",
+        description:
+          "Share Kumaoni favourites, multi-cuisine comfort or an evening at the Sky Grill.",
       },
       {
         step: "04",
         title: "Look Up",
-        description: "End the day stargazing with high-resolution astronomical equipment.",
+        description:
+          "End the day stargazing with high-resolution astronomical equipment.",
       },
     ],
   },
@@ -216,8 +239,8 @@ export const landingPageData: LandingPageDataProps = {
     tag: "A SIGNATURE DESTINN DHELA EXPERIENCE",
     heading: "Evenings End Beneath A<br />Sky Full Of Stars.",
     description:
-      "After the forest quiets, the night becomes the destination. Slow down<br class=\"hidden sm:inline\" /> on the rooftop and discover the sky through dedicated astronomical<br class=\"hidden sm:inline\" /> equipment.",
-    image: "/new/banner4.webp",
+      'After the forest quiets, the night becomes the destination. Slow down<br class="hidden sm:inline" /> on the rooftop and discover the sky through dedicated astronomical<br class="hidden sm:inline" /> equipment.',
+    image: "/new/rt (5)_11zon.jpg",
   },
   dining: {
     tag: "FOOD & TOGETHERNESS",
@@ -245,8 +268,10 @@ export const landingPageData: LandingPageDataProps = {
   },
   location: {
     tag: "LOCATION",
-    heading: '<span class="sm:whitespace-nowrap">Close To Ramnagar. Convenient</span><br class="hidden sm:block" /> For Destinn Dhela.',
-    subtext: "Practical distances, not just \"in the middle of nature\", here's exactly what's nearby",
+    heading:
+      '<span class="sm:whitespace-nowrap">Close To Ramnagar. Convenient</span><br class="hidden sm:block" /> For Destinn Dhela.',
+    subtext:
+      "Practical distances, not just \"in the middle of nature\", here's exactly what's nearby",
     matrix: [
       { place: "Ramnagar town", distance: "≈ 4 km" },
       { place: "Ramnagar railway station", distance: "≈ 4 km" },
@@ -264,10 +289,16 @@ export const landingPageData: LandingPageDataProps = {
       "/new/food.webp",
       "/new/room2.webp",
       "/new/pool.webp",
+      "/new/ca1_11zon.jpg",
+      "/new/rt (5)_11zon.jpg",
+      "/new/IMG-20261019-WA0046_11zon.jpg",
+      
       // "/new/restaurant.webp",
       // "/new/reception.webp",
       // "/new/sports.webp",
       // "/new/exterior.webp",
+      "/new/DSC02648-Edit_11zon.jpg",
+      "/new/DSC02777-Edbit_11zon.jpg",
       "/new/interior.webp",
     ],
   },
@@ -301,6 +332,7 @@ export const landingPageData: LandingPageDataProps = {
     location: contact.address,
     phone: contact.phone[0],
     email: contact.email,
-    copyright: "© Destinn Dhela Retreat by Jungle Diaries · A Unit of Devine Wild Bloom Resort LLP",
+    copyright:
+      "© Destinn Dhela Retreat by Jungle Diaries · A Unit of Devine Wild Bloom Resort LLP",
   },
 };
