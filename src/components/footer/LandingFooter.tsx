@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Form1 from "@/src/components/forms/Form1";
 import { ContactProps } from "@/src/app/(landing-page)/components/pagedata";
-import { contact, contact as defaultContact } from "@/src/utils/constent";
+import { contact as defaultContact } from "@/src/utils/constent";
 import { PhoneIcon, EmailIcon, FooterLocationIcon } from "@/src/utils/icons";
 import { SectionWithContainer } from "@/src/components/sectionComponants";
 
@@ -93,6 +93,7 @@ export const LandingFooter: React.FC<Props> = ({
                 <PhoneIcon />
               </span>
               <div className="flex flex-wrap gap-x-1 font-dm-sans font-normal text-[18px] leading-[26px] text-body-text">
+                <span>Call:</span>
                 {phones.map((phone, index) => (
                   <span key={phone} className="whitespace-nowrap">
                     <Link
@@ -111,10 +112,10 @@ export const LandingFooter: React.FC<Props> = ({
                 <EmailIcon />
               </span>
               <Link
-                href={`mailto:${contact.email}`}
+                href={`mailto:${email}`}
                 className="font-dm-sans font-normal text-[18px] leading-[26px] text-body-text hover:text-primary transition-colors"
               >
-                {contact.email}
+                Email: {email}
               </Link>
             </div>
           </div>

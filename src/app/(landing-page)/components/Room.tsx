@@ -21,7 +21,9 @@ export const Room: React.FC<Props> = ({ data }) => {
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
 
   const images =
-    data.images && data.images.length > 0 ? data.images : ["/dd/room.png"];
+    data.images && data.images.length > 0
+      ? data.images
+      : ["/dd/room.png"];
 
   return (
     <SectionWithContainer
@@ -40,9 +42,9 @@ export const Room: React.FC<Props> = ({ data }) => {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-12">
+      <div className="flex flex-col lg:flex-row items-center justify-center gap-8 sm:gap-10 lg:gap-[45px]">
         {/* Room Image Swiper */}
-        <div className="relative w-full min-w-0 h-[340px] sm:h-[420px] lg:h-[528px] rounded-[8px] overflow-hidden shadow-sm group">
+        <div className="relative w-full lg:w-[647px] shrink-0 h-[340px] sm:h-[420px] lg:h-[528px] rounded-[8px] overflow-hidden shadow-sm group">
           <Swiper
             modules={[Navigation, Autoplay]}
             slidesPerView={1}
@@ -62,7 +64,6 @@ export const Room: React.FC<Props> = ({ data }) => {
                   src={img}
                   alt={`Destinn Dhela Spacious Room ${idx + 1}`}
                   fill
-                  sizes="(max-width: 1023px) 100vw, 50vw"
                   className="object-cover object-center rounded-[8px]"
                 />
               </SwiperSlide>
@@ -89,7 +90,7 @@ export const Room: React.FC<Props> = ({ data }) => {
         </div>
 
         {/* Details */}
-        <div className="w-full min-w-0 flex flex-col">
+        <div className="w-full lg:w-[628px] shrink-0 flex flex-col">
           {/* Desktop Header */}
           <div className="hidden lg:flex flex-col">
             <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-secondary font-normal font-dm-sans">

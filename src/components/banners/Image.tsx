@@ -56,7 +56,6 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
               alt={`Destinn Dhela Retreat Banner ${idx + 1}`}
               fill
               priority={idx === 0}
-              sizes="100vw"
               className="object-cover object-center"
             />
             {/* Gradient Overlay */}
@@ -90,7 +89,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
       </div>
 
       {/* Pagination Dots */}
-      <div className="absolute bottom-20 sm:bottom-20 lg:bottom-20 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-[8px] w-[52px] h-[12px]">
+      <div className="absolute bottom-6 sm:bottom-8 lg:bottom-10 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-[8px] w-[52px] h-[12px]">
         {images.map((_, idx) => (
           <button
             key={idx}

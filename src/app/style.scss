@@ -25,16 +25,43 @@
   // container sizes
 
   .max_screen_width {
-    max-width: none;
+    max-width: 1600px;
     width: 100%;
     margin-inline: auto;
   }
 
   .max_width {
-    max-width: 1296px;
+    max-width: 100%;
     width: 100%;
     margin-inline: auto;
-    padding-inline: clamp(16px, 4vw, 48px);
+    padding-inline: 1rem;
+
+    @media (min-width: 768px) {
+      /* md */
+      max-width: 720px;
+    }
+
+    @media (min-width: 1024px) {
+      /* lg */
+      max-width: 960px;
+    }
+
+    @media (min-width: 1280px) {
+      /* xl */
+      max-width: 1250px;
+    }
+
+    @media (min-width: 1536px) {
+      /* 2xl */
+      max-width: 1320px;
+      padding-inline: 0;
+    }
+
+    @media (min-width: 1920px) {
+      /* 3xl */
+      max-width: 1440px;
+      padding-inline: 0;
+    }
   }
 
   // mobile desktop and across all devices
@@ -47,6 +74,8 @@
     scrollbar-width: none; /* Firefox */
   }
 }
+
+
 
 .room-card {
   .swiper-button-next,

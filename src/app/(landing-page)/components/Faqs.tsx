@@ -24,9 +24,9 @@ export const Faqs: React.FC<Props> = ({ data }) => {
       defaultPadding={false}
       containerClassName="pt-12 sm:pt-16 md:pt-[80px] pb-12 sm:pb-16 md:pb-[72px]"
     >
-      <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:gap-16">
+      <div className="flex flex-col lg:flex-row items-start justify-center gap-8 sm:gap-10 lg:gap-[76px]">
         {/* Heading & Actions */}
-        <div className="w-full min-w-0 flex flex-col">
+        <div className="w-full lg:w-[596px] shrink-0 flex flex-col">
           <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-tertiary font-normal font-dm-sans">
             {data.tag}
           </p>
@@ -43,7 +43,7 @@ export const Faqs: React.FC<Props> = ({ data }) => {
         </div>
 
         {/* FAQ Accordion */}
-        <div className="w-full min-w-0 flex flex-col">
+        <div className="w-full lg:w-[647px] shrink-0 flex flex-col">
           <div className="w-full border-y-[0.5px] divide-y-[0.5px] border-tertiary divide-tertiary font-sans">
             {data.items.map((item, idx) => {
               const isOpen = openIndex === idx;
@@ -55,7 +55,7 @@ export const Faqs: React.FC<Props> = ({ data }) => {
                     className="w-full pt-[25px] pb-[25px] flex items-center justify-between gap-3 sm:gap-6 text-left cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span className="min-w-0 flex-1 break-words font-varela font-normal text-lg sm:text-xl lg:text-[24px] leading-snug lg:leading-[32px] capitalize text-primary">
+                    <span className="font-varela font-normal text-lg sm:text-xl lg:text-[24px] leading-snug lg:leading-[32px] capitalize text-primary">
                       {item.q}
                     </span>
 
@@ -70,7 +70,7 @@ export const Faqs: React.FC<Props> = ({ data }) => {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="break-words pb-4 sm:pb-5 pr-2 sm:pr-4 text-base sm:text-[18px] text-body-text font-dm-sans font-normal leading-relaxed">
+                      <p className="pb-4 sm:pb-5 pr-2 sm:pr-4 text-base sm:text-[18px] text-body-text font-dm-sans font-normal leading-relaxed">
                         {item.a}
                       </p>
                     </div>

@@ -32,12 +32,12 @@ export const footerData: FooterData = {
       title: "Contact",
       links: [
         {
-          label: `${contact.phone[0]}`,
+          label: `Call: ${contact.phone[0]}`,
           href: `tel:${contact.phone[0]?.replace(/[\s-]/g, "") || ""}`,
         },
 
         {
-          label: `${contact.email}`,
+          label: `Email: ${contact.email}`,
           href: `mailto:${contact.email}`,
         },
       ],

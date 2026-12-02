@@ -1,9 +1,10 @@
 "use client";
 
-import { useId, useState } from "react";
+import React, { useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import useBookingForm from "@/src/hooks/useBookingForm";
+import { getDateInputLimits } from "@/src/hooks/getDateInputLimits";
 import { countries } from "@/src/utils/constent";
 import { IoIosArrowDown } from "react-icons/io";
 import {
@@ -18,15 +19,10 @@ interface Form1Props {
   gridView?: boolean;
 }
 
-function dateValue(date: Date | null) {
-  if (!date) return "";
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-}
-
-export default function Form1({ gridView = false }: Form1Props) {
-  const id = useId();
+const Form1: React.FC<Form1Props> = ({ gridView = false }) => {
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
+
   const {
     isSubmitting,
     errors,
@@ -42,163 +38,164 @@ export default function Form1({ gridView = false }: Form1Props) {
       setEndDate(null);
     },
   });
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const dateError = errors.checkIn || errors.checkOut;
+
+  const { min, max } = getDateInputLimits({
+    showPast: false,
+    showFuture: true,
+  });
+
+  const handleDateChange = (dates: [Date | null, Date | null]) => {
+    const [start, end] = dates;
+    setStartDate(start);
+    setEndDate(end);
+    if (start) {
+      setFieldValue("checkIn", start.toISOString().split("T")[0]);
+    } else {
+      setFieldValue("checkIn", "");
+    }
+    if (end) {
+      setFieldValue("checkOut", end.toISOString().split("T")[0]);
+    } else {
+      setFieldValue("checkOut", "");
+    }
+  };
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className={`booking-form ${gridView ? "booking-form--popup" : "booking-form--banner"}`}
+      className={`flex flex-wrap ${
+        gridView
+          ? "flex-col gap-3.5 w-full"
+          : "flex-col sm:flex-row items-center justify-center gap-3 sm:gap-x-4 sm:gap-y-3 w-full"
+      } font-open-sans font-normal text-[14px] leading-[20px] bg-transparent`}
     >
-      <div className="booking-field-group">
-        <label className="sr-only" htmlFor={`${id}-name`}>
-          Full Name
-        </label>
-        <div className="booking-field">
-          <span aria-hidden="true">
+      {/* Name */}
+      <div className={`flex ${gridView ? "flex-col gap-1 w-full" : "flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto"}`}>
+        <div className={`flex items-center justify-start gap-2 bg-[#FFF9F1] ${gridView ? "w-full" : "w-full sm:w-[224px]"} h-[36px] p-[8px] rounded-[4px] border-[0.5px] border-[#FFFFFF] shadow-[0px_0px_2px_0px_rgba(0,0,0,0.2)] shrink-0`}>
+          <label className="text-[#777777] text-sm shrink-0 flex items-center justify-center">
             <UserIcon />
-          </span>
+          </label>
           <input
-            id={`${id}-name`}
             type="text"
             name="name"
-            autoComplete="name"
             placeholder="Full Name"
             value={formData.name}
             onChange={handleChange}
-            required
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? `${id}-name-error` : undefined}
+            className="bg-transparent outline-none text-[#777777] placeholder-[#777777] font-open-sans font-normal text-[14px] leading-[20px] w-full"
           />
         </div>
         {errors.name && (
-          <span id={`${id}-name-error`} className="booking-error" role="alert">
+          <span className="text-red-500 font-open-sans font-normal text-[14px] leading-[20px] whitespace-nowrap">
             {errors.name}
           </span>
         )}
       </div>
-      <div className="booking-field-group">
-        <label className="sr-only" htmlFor={`${id}-phone`}>
-          Ph Number
-        </label>
-        <div className="booking-field">
-          <span aria-hidden="true">
+
+      {/* Phone */}
+      <div className={`flex ${gridView ? "flex-col gap-1 w-full" : "flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto"}`}>
+        <div className={`flex items-center justify-start gap-1.5 bg-[#FFF9F1] ${gridView ? "w-full" : "w-full sm:w-[224px]"} h-[36px] p-[8px] rounded-[4px] border-[0.5px] border-[#FFFFFF] shadow-[0px_0px_2px_0px_rgba(0,0,0,0.2)] shrink-0`}>
+          <label className="text-[#777777] text-sm shrink-0 flex items-center justify-center">
             <CallIcon />
-          </span>
-          <div className="relative flex shrink-0 items-center">
-            <label className="sr-only" htmlFor={`${id}-country`}>
-              Country code
-            </label>
+          </label>
+          <div className="relative flex items-center shrink-0">
             <select
-              id={`${id}-country`}
               name="countryCode"
-              autoComplete="tel-country-code"
               value={formData.countryCode}
               onChange={handleChange}
-              style={{ width: `${formData.countryCode.length + 2.5}ch` }}
-              className="appearance-none pr-4"
+              style={{ width: `${formData.countryCode.length + 2.2}ch` }}
+              className="cursor-pointer appearance-none bg-transparent outline-none text-[#777777] font-open-sans font-normal text-[14px] leading-[20px] pr-3.5"
             >
               {countries.map((country, index) => (
-                <option key={`${country.name}-${index}`} value={country.code}>
+                <option
+                  key={`${country.name}-${country.code}-${index}`}
+                  value={country.code}
+                  className="bg-white text-gray-900"
+                >
                   {country.code}
                 </option>
               ))}
             </select>
-            <IoIosArrowDown
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 text-xs"
-            />
+            <IoIosArrowDown className="absolute right-0 text-[10px] pointer-events-none text-[#777777]" />
           </div>
           <input
-            id={`${id}-phone`}
             type="tel"
-            inputMode="tel"
             name="phone"
-            autoComplete="tel-national"
             placeholder="Ph Number"
             value={formData.phone}
             onChange={handleChange}
-            required
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? `${id}-phone-error` : undefined}
+            className="bg-transparent outline-none text-[#777777] placeholder-[#777777] font-open-sans font-normal text-[14px] leading-[20px] w-full"
           />
         </div>
         {errors.phone && (
-          <span id={`${id}-phone-error`} className="booking-error" role="alert">
+          <span className="text-red-500 font-open-sans font-normal text-[14px] leading-[20px] whitespace-nowrap">
             {errors.phone}
           </span>
         )}
       </div>
-      <div className="booking-field-group">
-        <label className="sr-only" htmlFor={`${id}-email`}>
-          Email ID
-        </label>
-        <div className="booking-field">
-          <span aria-hidden="true">
+
+      {/* Email */}
+      <div className={`flex ${gridView ? "flex-col gap-1 w-full" : "flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto"}`}>
+        <div className={`flex items-center justify-start gap-2 bg-[#FFF9F1] ${gridView ? "w-full" : "w-full sm:w-[224px]"} h-[36px] p-[8px] rounded-[4px] border-[0.5px] border-[#FFFFFF] shadow-[0px_0px_2px_0px_rgba(0,0,0,0.2)] shrink-0`}>
+          <label className="text-[#777777] text-sm shrink-0 flex items-center justify-center">
             <MailIcon />
-          </span>
+          </label>
           <input
-            id={`${id}-email`}
             type="email"
             name="email"
-            autoComplete="email"
             placeholder="Email ID"
             value={formData.email}
             onChange={handleChange}
-            required
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? `${id}-email-error` : undefined}
+            className="bg-transparent outline-none text-[#777777] placeholder-[#777777] font-open-sans font-normal text-[14px] leading-[20px] w-full"
           />
         </div>
         {errors.email && (
-          <span id={`${id}-email-error`} className="booking-error" role="alert">
+          <span className="text-red-500 font-open-sans font-normal text-[14px] leading-[20px] whitespace-nowrap">
             {errors.email}
           </span>
         )}
       </div>
-      <div className="booking-field-group">
-        <label className="sr-only" htmlFor={`${id}-dates`}>
-          Check-in &amp; out
-        </label>
-        <div className="booking-field">
-          <span aria-hidden="true">
+
+      {/* Date Picker */}
+      <div className={`flex ${gridView ? "flex-col gap-1 w-full" : "flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 w-full sm:w-auto"}`}>
+        <div className={`flex items-center justify-start gap-2 bg-[#FFF9F1] ${gridView ? "w-full" : "w-full sm:w-[224px]"} h-[36px] p-[8px] rounded-[4px] border-[0.5px] border-[#FFFFFF] shadow-[0px_0px_2px_0px_rgba(0,0,0,0.2)] shrink-0`}>
+          <label className="text-[#777777] text-sm shrink-0 flex items-center justify-center">
             <CalendarIcon />
-          </span>
+          </label>
           <DatePicker
-            id={`${id}-dates`}
-            selectsRange
+            selectsRange={true}
             startDate={startDate}
             endDate={endDate}
-            onChange={([start, end]: [Date | null, Date | null]) => {
-              setStartDate(start);
-              setEndDate(end);
-              setFieldValue("checkIn", dateValue(start));
-              setFieldValue("checkOut", dateValue(end));
-            }}
+            onChange={handleDateChange}
             placeholderText="Check-in & out"
-            minDate={today}
-            dateFormat="dd MMM yy"
-            autoComplete="off"
-            popperPlacement="bottom-end"
-            popperClassName="booking-calendar"
-            ariaInvalid={Boolean(dateError) ? "true" : "false"}
-            ariaDescribedBy={dateError ? `${id}-dates-error` : undefined}
+            wrapperClassName="w-full flex-1 flex items-center"
+            className="bg-transparent outline-none text-[#777777] placeholder-[#777777] font-open-sans font-normal text-[14px] leading-[20px] w-full text-left cursor-pointer"
+            minDate={min ? new Date(min) : new Date()}
+            maxDate={max ? new Date(max) : undefined}
+            dateFormat="dd MMM yyyy"
+            calendarClassName="!z-[99999]"
+            popperClassName="!z-[99999]"
           />
         </div>
-        {dateError && (
-          <span id={`${id}-dates-error`} className="booking-error" role="alert">
-            {dateError}
+        {(errors.checkIn || errors.checkOut) && (
+          <span className="text-red-500 font-open-sans font-normal text-[14px] leading-[20px] whitespace-nowrap">
+            {errors.checkIn || errors.checkOut}
           </span>
         )}
       </div>
-      <button type="submit" disabled={isSubmitting} className="booking-submit">
-        <span aria-hidden="true">
-          <BookingCalenderIcon />
-        </span>
-        {isSubmitting ? "Submitting..." : "Book Now"}
-      </button>
+
+      {/* Submit Button */}
+      <div className={`flex ${gridView ? "w-full mt-2" : "w-full sm:w-auto sm:items-center"}`}>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className={`bg-tertiary hover:bg-[#523F2B] text-white ${gridView ? "w-full" : "w-full sm:w-[180px]"} h-[36px] px-[16px] py-[8px] rounded-[4px] font-open-sans font-normal text-[14px] leading-[20px] uppercase flex items-center justify-center text-center gap-[8px] transition-all shadow-md cursor-pointer active:scale-95 disabled:opacity-75 whitespace-nowrap shrink-0`}
+        >
+          <BookingCalenderIcon /> {isSubmitting ? "Submitting..." : "Book Now"}
+        </button>
+      </div>
     </form>
   );
-}
+};
+
+export default Form1;
