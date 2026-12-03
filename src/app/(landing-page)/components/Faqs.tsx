@@ -20,31 +20,31 @@ export const Faqs: React.FC<Props> = ({ data }) => {
   return (
     <SectionWithContainer
       sectionId="faqs"
-      sectionClassName="bg-bg-main border-b border-sand-border/70 relative z-10"
+      sectionClassName="bg-[#131C15] text-[#FAF6EE] border-b border-[#2B3B2E] relative z-10"
       defaultPadding={false}
       containerClassName="pt-12 sm:pt-16 md:pt-[80px] pb-12 sm:pb-16 md:pb-[72px]"
     >
       <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:gap-16">
         {/* Heading & Actions */}
         <div className="w-full min-w-0 flex flex-col">
-          <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-tertiary font-normal font-dm-sans">
+          <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#D4A862] font-medium font-dm-sans">
             {data.tag}
           </p>
 
           <h2
-            className="mt-[16px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-primary leading-tight lg:leading-[48px]"
+            className="mt-[16px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-[#FAF6EE] leading-tight lg:leading-[48px]"
             dangerouslySetInnerHTML={{ __html: data.heading }}
           />
 
           {/* Desktop Actions */}
           <div className="hidden lg:block mt-[40px]">
-            <SectionActionButtons section="FAQs" />
+            <SectionActionButtons section="FAQs" theme="dark" />
           </div>
         </div>
 
         {/* FAQ Accordion */}
         <div className="w-full min-w-0 flex flex-col">
-          <div className="w-full border-y-[0.5px] divide-y-[0.5px] border-tertiary divide-tertiary font-sans">
+          <div className="w-full border-y-[0.5px] divide-y-[0.5px] border-[#2E3E31] divide-[#2E3E31] font-sans">
             {data.items.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
@@ -55,11 +55,11 @@ export const Faqs: React.FC<Props> = ({ data }) => {
                     className="w-full pt-[25px] pb-[25px] flex items-center justify-between gap-3 sm:gap-6 text-left cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span className="min-w-0 flex-1 break-words font-varela font-normal text-lg sm:text-xl lg:text-[24px] leading-snug lg:leading-[32px] capitalize text-primary">
+                    <span className="min-w-0 flex-1 break-words font-varela font-normal text-lg sm:text-xl lg:text-[24px] leading-snug lg:leading-[32px] capitalize text-[#FAF6EE]">
                       {item.q}
                     </span>
 
-                    <span className="shrink-0 text-secondary text-lg sm:text-xl">
+                    <span className="shrink-0 text-[#D4A862] text-lg sm:text-xl">
                       {isOpen ? <IoRemove /> : <IoAdd />}
                     </span>
                   </button>
@@ -70,7 +70,7 @@ export const Faqs: React.FC<Props> = ({ data }) => {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="break-words pb-4 sm:pb-5 pr-2 sm:pr-4 text-base sm:text-[18px] text-body-text font-dm-sans font-normal leading-relaxed">
+                      <p className="break-words pb-4 sm:pb-5 pr-2 sm:pr-4 text-base sm:text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-relaxed">
                         {item.a}
                       </p>
                     </div>
@@ -82,7 +82,7 @@ export const Faqs: React.FC<Props> = ({ data }) => {
 
           {/* Mobile Actions */}
           <div className="lg:hidden mt-8 sm:mt-10 flex justify-center w-full">
-            <SectionActionButtons section="FAQs" className="justify-center" />
+            <SectionActionButtons section="FAQs" className="justify-center" theme="dark" />
           </div>
         </div>
       </div>

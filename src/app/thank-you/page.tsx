@@ -43,7 +43,7 @@ export default function ThankYou() {
           <LinkButton
             href="/"
             label="Back to Home"
-            className="w-fit mx-auto rounded-full bg-primary hover:bg-[#4d602e] text-white px-8 py-3.5 text-sm uppercase tracking-wider font-open-sans font-medium shadow-md transition-all hover:scale-105"
+            className="btn-click w-fit mx-auto rounded-full bg-primary hover:opacity-90 text-white px-8 py-3.5 text-sm uppercase tracking-wider font-open-sans font-medium shadow-md hover:scale-105"
           />
         </div>
       </SectionWithContainer>

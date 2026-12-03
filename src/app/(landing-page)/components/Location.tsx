@@ -14,18 +14,18 @@ export const Location: React.FC<Props> = ({ data }) => {
   return (
     <SectionWithContainer
       sectionId="location"
-      sectionClassName="bg-bg-main border-b border-sand-border/70"
+      sectionClassName="bg-[#131C15] text-[#FAF6EE] border-b border-[#2B3B2E]"
       defaultPadding={false}
       containerClassName="pt-12 sm:pt-16 md:pt-[134px] pb-12 sm:pb-16 md:pb-[134px]"
     >
       {/* Mobile Header */}
       <div className="lg:hidden flex flex-col mb-6">
-        <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-tertiary font-normal font-dm-sans">
+        <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#D4A862] font-medium font-dm-sans">
           {data.tag}
         </p>
 
         <h2
-          className="mt-[16px] heading-h2 [&_span]:!whitespace-normal font-varela font-normal capitalize text-2xl sm:text-4xl text-primary leading-tight"
+          className="mt-[16px] heading-h2 [&_span]:!whitespace-normal font-varela font-normal capitalize text-2xl sm:text-4xl text-[#FAF6EE] leading-tight"
           dangerouslySetInnerHTML={{ __html: data.heading }}
         />
       </div>
@@ -35,36 +35,36 @@ export const Location: React.FC<Props> = ({ data }) => {
         <div className="w-full min-w-0 flex flex-col order-2 lg:order-1">
           {/* Desktop Header */}
           <div className="hidden lg:flex flex-col">
-            <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-tertiary font-normal font-dm-sans">
+            <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#D4A862] font-medium font-dm-sans">
               {data.tag}
             </p>
 
             <h2
-              className="mt-[16px] heading-h2 [&_span]:!whitespace-normal font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-primary leading-tight lg:leading-[48px]"
+              className="mt-[16px] heading-h2 [&_span]:!whitespace-normal font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-[#FAF6EE] leading-tight lg:leading-[48px]"
               dangerouslySetInnerHTML={{ __html: data.heading }}
             />
 
-            <p className="mt-[16px] text-base sm:text-[18px] text-body-text font-dm-sans font-normal leading-[26px]">
+            <p className="mt-[16px] text-base sm:text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-[26px]">
               {data.subtext}
             </p>
           </div>
 
           {/* Mobile Description */}
-          <p className="lg:hidden mt-0 text-base sm:text-[18px] text-body-text font-dm-sans font-normal leading-[26px]">
+          <p className="lg:hidden mt-0 text-base sm:text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-[26px]">
             {data.subtext}
           </p>
 
           {/* Distance Matrix */}
-          <div className="mt-6 lg:mt-[41px] border-y-[0.8px] divide-y-[0.8px] border-sand-border divide-sand-border">
+          <div className="mt-6 lg:mt-[41px] border-y-[0.8px] divide-y-[0.8px] border-[#2E3E31] divide-[#2E3E31]">
             {data.matrix.map((row, idx) => (
               <div
                 key={idx}
                 className="flex items-center justify-between gap-4 pt-[14px] pb-[15px]"
               >
-                <span className="font-dm-sans font-normal text-[16px] leading-[24px] text-body-text">
+                <span className="font-dm-sans font-normal text-[16px] leading-[24px] text-[#C9D1C8]">
                   {row.place}
                 </span>
-                <span className="font-dm-sans font-normal text-[16px] leading-[24px] text-tertiary shrink-0">
+                <span className="font-dm-sans font-medium text-[16px] leading-[24px] text-[#D4A862] shrink-0">
                   {row.distance}
                 </span>
               </div>
@@ -73,12 +73,12 @@ export const Location: React.FC<Props> = ({ data }) => {
 
           {/* Action Buttons */}
           <div className="mt-[32px] lg:mt-[40px] flex justify-center lg:justify-start w-full">
-            <SectionActionButtons section="Location" />
+            <SectionActionButtons section="Location" theme="dark" />
           </div>
         </div>
 
         {/* Map */}
-        <div className="relative w-full min-w-0 h-[300px] sm:h-[450px] lg:h-[600px] rounded-[8px] overflow-hidden shadow-sm border border-sand-border bg-[#E8E6DF] order-1 lg:order-2">
+        <div className="relative w-full min-w-0 h-[300px] sm:h-[450px] lg:h-[600px] rounded-[8px] overflow-hidden shadow-sm border border-[#2E3E31] bg-[#131C15] order-1 lg:order-2">
           <iframe
             title="Destinn Dhela Google Map Location"
             src={contact.mapUrl}

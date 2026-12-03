@@ -26,13 +26,13 @@ const OfferSection = () => {
 
   return (
     <div
-      className={`bg-[#30402A] py-1.5 w-full z-50 transition-all duration-300 ease-in-out border-b border-[#B58A4A]/30 ${isFixed
+      className={`bg-[#131C15] py-1.5 w-full z-50 transition-all duration-300 ease-in-out border-b border-[#EADCC0]/30 ${isFixed
           ? "fixed top-0 left-0 right-0 w-full shadow-md animate-offer-slide"
           : "relative w-full"
         }`}
     >
       <Container className="text-center">
-        <p className="text-center text-white text-xs md:text-sm font-sans tracking-wide">
+        <p className="text-center text-[#EADCC0] text-xs md:text-sm font-sans tracking-wide">
           {landingPageData.offer[0]}
         </p>
       </Container>

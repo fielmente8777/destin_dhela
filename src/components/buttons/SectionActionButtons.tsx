@@ -10,14 +10,17 @@ interface SectionActionButtonsProps {
   section?: string;
   className?: string;
   compact?: boolean;
+  theme?: "light" | "dark";
 }
 
 export const SectionActionButtons: React.FC<SectionActionButtonsProps> = ({
   section,
   className = "",
   compact = false,
+  theme = "light",
 }) => {
   const { setIsOpenFormPopUp } = useWebContext();
+  const isDark = theme === "dark";
 
   return (
     <div className={`flex flex-row items-center justify-center lg:justify-start gap-[12px] font-open-sans ${className}`}>
@@ -26,9 +29,11 @@ export const SectionActionButtons: React.FC<SectionActionButtonsProps> = ({
         href={contact.WhatsappCta}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-[140px] sm:w-[160px] h-[44px] px-[16px] py-[12px] rounded-[4px] bg-white hover:bg-[#FAF8F5] text-primary border border-primary/40 font-normal font-open-sans text-[14px] leading-[20px] uppercase transition-all cursor-pointer shadow-xs flex items-center justify-center gap-[8px] whitespace-nowrap shrink-0"
+        className={`btn-click w-[140px] sm:w-[160px] h-[44px] px-[16px] py-[12px] rounded-[4px] font-normal font-open-sans text-[14px] leading-[20px] uppercase cursor-pointer shadow-xs hover:opacity-90 flex items-center justify-center gap-[8px] whitespace-nowrap shrink-0 border bg-white text-[#131C15] ${
+          isDark ? "border-white/40" : "border-[#131C15]/30"
+        }`}
       >
-        <WhatsAppIcon className="w-4 h-4 text-primary shrink-0" />
+        <WhatsAppIcon className="w-4 h-4 shrink-0" />
         <span>Enquire Now</span>
       </Link>
 
@@ -36,9 +41,11 @@ export const SectionActionButtons: React.FC<SectionActionButtonsProps> = ({
       <button
         type="button"
         onClick={() => setIsOpenFormPopUp(true)}
-        className="w-[140px] sm:w-[160px] h-[44px] px-[16px] py-[12px] rounded-[4px] bg-primary hover:bg-[#4d602e] text-white border border-primary font-normal font-open-sans text-[14px] leading-[20px] uppercase transition-all cursor-pointer shadow-sm flex items-center justify-center gap-[8px] whitespace-nowrap shrink-0"
+        className={`btn-click w-[140px] sm:w-[160px] h-[44px] px-[16px] py-[12px] rounded-[4px] font-normal font-open-sans text-[14px] leading-[20px] uppercase cursor-pointer shadow-sm hover:opacity-90 flex items-center justify-center gap-[8px] whitespace-nowrap shrink-0 border bg-[#131C15] text-white ${
+          isDark ? "border-white/50" : "border-[#131C15]"
+        }`}
       >
-        <BookNowIcon className="w-3.5 h-3.5 text-white shrink-0" />
+        <BookNowIcon className="w-3.5 h-3.5 shrink-0" />
         <span>Book Now</span>
       </button>
     </div>

@@ -5,10 +5,10 @@ import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Navigation, Autoplay } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import type { GalleryProps } from "./pagedata";
 import { Container, Section } from "@/src/components/sectionComponants";
 import SectionActionButtons from "@/src/components/buttons/SectionActionButtons";
+import { BtnNextIcon, BtnPrevIcon } from "@/src/utils/icons";
 import "swiper/css";
 import "swiper/css/autoplay";
 import "swiper/css/effect-coverflow";
@@ -22,17 +22,17 @@ export function Gallery({ data }: { data: GalleryProps }) {
     <Section
       id="gallery"
       defaultPadding={false}
-      sectionClassName="overflow-hidden border-b border-sand-border bg-[#EEEEDC] py-10 sm:py-14"
+      sectionClassName="overflow-hidden border-b border-[#2B3B2E] bg-[#131C15] py-10 sm:py-14"
     >
       <Container>
         <div className="mb-7 text-center sm:mb-9">
-          <p className="mb-3 font-dm-sans text-sm tracking-[2px] text-secondary">
+          <p className="mb-3 font-dm-sans text-sm font-medium tracking-[2px] text-[#D4A862]">
             {data.tag}
           </p>
-          <h2 className="heading-h2 !text-2xl text-[#30402A] sm:!text-[32px] sm:!leading-10">
+          <h2 className="heading-h2 !text-2xl text-[#FAF6EE] sm:!text-[32px] sm:!leading-10">
             {data.heading}
           </h2>
-          <p className="mt-3 font-manrope text-base text-body-light">
+          <p className="mt-3 font-manrope text-base text-[#C9D1C8]">
             {data.subtext}
           </p>
         </div>
@@ -48,17 +48,17 @@ export function Gallery({ data }: { data: GalleryProps }) {
             preventInteractionOnTransition
             coverflowEffect={{
               rotate: 0,
-              stretch: 20,
-              depth: 300,
-              modifier: 2.5,
+              stretch: 16,
+              depth: 260,
+              modifier: 2.2,
               slideShadows: false,
             }}
             slidesPerView={1}
             breakpoints={{
               0: { slidesPerView: 1, spaceBetween: 0 },
-              640: { slidesPerView: 1.2, spaceBetween: 10 },
-              768: { slidesPerView: 1.6, spaceBetween: 20 },
-              1024: { slidesPerView: 1.65, spaceBetween: 24 },
+              640: { slidesPerView: 1.15, spaceBetween: 10 },
+              768: { slidesPerView: 1.35, spaceBetween: 20 },
+              1024: { slidesPerView: 1.38, spaceBetween: 24 },
             }}
             autoplay={{ delay: 3000, disableOnInteraction: false }}
             className="w-full !overflow-hidden"
@@ -68,14 +68,14 @@ export function Gallery({ data }: { data: GalleryProps }) {
                 key={src}
                 className="flex items-center justify-center"
               >
-                <div className="relative aspect-[4/2] w-full overflow-hidden rounded-lg shadow-lg">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg shadow-lg group/slide">
                   <Image
                     src={src}
                     alt={`Destinn Dhela Gallery ${index + 1}`}
                     fill
                     loading="eager"
                     sizes="(max-width: 767px) 100vw, 720px"
-                    className="rounded-lg object-cover"
+                    className="rounded-lg object-cover transition-transform duration-700 ease-out group-hover/slide:scale-105"
                     draggable={false}
                   />
                 </div>
@@ -88,23 +88,23 @@ export function Gallery({ data }: { data: GalleryProps }) {
                 type="button"
                 onClick={() => swiperInstance?.slidePrev()}
                 aria-label="Previous gallery photo"
-                className="gallery-control gallery-control--prev"
+                className="gallery-control gallery-control--prev drop-shadow-md"
               >
-                <FaArrowLeft aria-hidden="true" />
+                <BtnPrevIcon />
               </button>
               <button
                 type="button"
                 onClick={() => swiperInstance?.slideNext()}
                 aria-label="Next gallery photo"
-                className="gallery-control gallery-control--next"
+                className="gallery-control gallery-control--next drop-shadow-md"
               >
-                <FaArrowRight aria-hidden="true" />
+                <BtnNextIcon />
               </button>
             </>
           )}
         </div>
         <div className="mt-7 flex justify-center sm:mt-8">
-          <SectionActionButtons section="Gallery" />
+          <SectionActionButtons section="Gallery" theme="dark" />
         </div>
       </Container>
     </Section>

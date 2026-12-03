@@ -1,12 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Fraunces,
-  Varela_Round,
-  Inter,
-  DM_Sans,
-  Open_Sans,
-  Manrope,
-} from "next/font/google";
+import { Rozha_One, Mukta, Kalam } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import LandingNavbar from "../components/navbar/LandingNavbar";
@@ -17,39 +10,23 @@ import { contact } from "../utils/constent";
 import Call from "../components/ContactButton/Call";
 import Whatsapp from "../components/ContactButton/WhatsApp";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const varelaRound = Varela_Round({
-  variable: "--font-varela",
+const rozha = Rozha_One({
+  variable: "--font-rozha",
   weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const mukta = Mukta({
+  variable: "--font-mukta",
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const openSans = Open_Sans({
-  variable: "--font-open-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
+const kalam = Kalam({
+  variable: "--font-kalam",
+  weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -68,7 +45,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${varelaRound.variable} ${inter.variable} ${dmSans.variable} ${openSans.variable} ${manrope.variable} h-full antialiased`}
+      className={`${rozha.variable} ${mukta.variable} ${kalam.variable} antialiased`}
     >
       <head>
         <meta
@@ -97,7 +74,7 @@ export default function RootLayout({
   gtag('config', 'G-E776ESD01S');`}
         </Script>
       </head>
-      <body className="min-h-full flex flex-col font-sans text-[#5F6764]">
+      <body className="min-h-screen flex flex-col font-sans text-[#131C15]">
         <WebProvider>
           <LandingNavbar />
           {children}

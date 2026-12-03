@@ -101,7 +101,7 @@ export default function Form1({ gridView = false }: Form1Props) {
               className="appearance-none pr-4"
             >
               {countries.map((country, index) => (
-                <option key={`${country.name}-${index}`} value={country.code}>
+                <option key={`${country.name}-${index}`} value={country.code} className="bg-[#FAF6EE] text-[#131C15]">
                   {country.code}
                 </option>
               ))}

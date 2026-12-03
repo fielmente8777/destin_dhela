@@ -136,12 +136,12 @@ export const landingPageData: LandingPageDataProps = {
     benefits:
       "Save 15% when you book direct · Free cancellation on most dates*",
     images: [
-      "/new/banner1.webp",
+      "/banner-new-dx.webp",
       "/new/banner2.webp",
       "/new/banner3.webp",
       "/new/fac (1) (1)_11zon.jpg",
       "/new/IMG-20261019-WA0046_11zon.jpg",
-      "/new/rt (5)_11zon.jpg",
+      "/new/rooftop-stargazing.jpg",
     ],
   },
   step: [
@@ -207,7 +207,7 @@ export const landingPageData: LandingPageDataProps = {
   safariStargazing: {
     tag: "FROM SAFARI TO STARGAZING",
     heading: "A Full Day Of Corbett, All<br />In One Stay.",
-    image: "/new/rt (5)_11zon.jpg",
+    image: "/new/ref-gallery-k.webp",
     steps: [
       {
         step: "01",
@@ -240,7 +240,7 @@ export const landingPageData: LandingPageDataProps = {
     heading: "Evenings End Beneath A<br />Sky Full Of Stars.",
     description:
       'After the forest quiets, the night becomes the destination. Slow down<br class="hidden sm:inline" /> on the rooftop and discover the sky through dedicated astronomical<br class="hidden sm:inline" /> equipment.',
-    image: "/new/rt (5)_11zon.jpg",
+    image: "/new/rooftop-stargazing.jpg",
   },
   dining: {
     tag: "FOOD & TOGETHERNESS",
@@ -248,7 +248,7 @@ export const landingPageData: LandingPageDataProps = {
     description:
       "Sir Jim's Dining serves multi-cuisine comfort and Kumaoni flavours, while Jim's Sky Grill turns dinner into a rooftop evening. Indoor games, gardens and gathering spaces make room for families and small celebrations.",
     image: "/new/restaurant.webp",
-    images: ["/new/restaurant.webp", "/new/rooftop.webp"],
+    images: ["/new/restaurant.webp", "/food&together-sir-jim.webp"],
     outlets: [
       {
         type: "dining",
@@ -284,22 +284,32 @@ export const landingPageData: LandingPageDataProps = {
     heading: "A Glimpse Of Destinn Dhela",
     subtext: "Every space, moment and detail, captured.",
     images: [
+      "/new/ref-gallery-dy.webp",
+      "/new/ref-gallery-i.webp",
+      "/new/new-food-c.webp",
+      "/new/ref-gallery-k.webp",
+      "/new/ref-gallery-o.webp",
       "/new/garden.webp",
-      "/new/rooftop.webp",
       "/new/food.webp",
+      "/new/reception.webp",
+      "/new/sports.webp",
+      "/new/room1.webp",
+      "/new/new-food-b.webp",
       "/new/room2.webp",
-      "/new/pool.webp",
-      "/new/ca1_11zon.jpg",
-      "/new/rt (5)_11zon.jpg",
-      "/new/IMG-20261019-WA0046_11zon.jpg",
-      
-      // "/new/restaurant.webp",
-      // "/new/reception.webp",
-      // "/new/sports.webp",
-      // "/new/exterior.webp",
+      "/new/interior.webp",
+      "/new/exterior.webp",
+      "/new/ex (1)_11zon.jpg",
+      "/new/bathroom.webp",
       "/new/DSC02648-Edit_11zon.jpg",
       "/new/DSC02777-Edbit_11zon.jpg",
-      "/new/interior.webp",
+      "/new/new-food-a.webp",
+      "/new/DSC02884-Edit_11zon.jpg",
+      "/new/r2 copy_11zon.jpg",
+      "/new/fac (1) (1)_11zon.jpg",
+      "/new/IMG-20261019-WA0046_11zon.jpg",
+      "/new/banner1.webp",
+      "/new/banner2.webp",
+      "/new/banner3.webp",
     ],
   },
   faqs: {

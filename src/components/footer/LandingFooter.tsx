@@ -29,7 +29,7 @@ export const LandingFooter: React.FC<Props> = ({
       {/* Booking Form */}
       <SectionWithContainer
         sectionId="booking-form"
-        sectionClassName="bg-primary border-t border-primary"
+        sectionClassName="bg-[#EADCC0] border-t border-[#131C15]/20"
         defaultPadding={false}
         containerClassName="pt-[24px] pb-[24px] flex flex-col justify-center items-center gap-[20px]"
       >
@@ -37,14 +37,14 @@ export const LandingFooter: React.FC<Props> = ({
           <Form1 />
         </div>
 
-        <p className="font-open-sans font-normal text-[14px] leading-[16px] text-white text-center">
+        <p className="font-open-sans font-medium text-[14px] leading-[16px] text-[#1E3824] text-center">
           Save 15% when you book direct · Free cancellation on most dates*
         </p>
       </SectionWithContainer>
 
       {/* Footer Info */}
       <SectionWithContainer
-        sectionClassName="bg-bg-main border-t border-sand-border/60"
+        sectionClassName="bg-[#131C15] text-[#FAF6EE] border-t border-[#2B3B2E]"
         defaultPadding={false}
         containerClassName="pt-[40px] md:pt-[74px] pb-[40px] md:pb-[74px] flex flex-col md:flex-row md:items-start justify-between gap-6 md:gap-8 font-sans"
       >
@@ -64,18 +64,18 @@ export const LandingFooter: React.FC<Props> = ({
 
         {/* Location */}
         <div className="max-w-[340px]">
-          <p className="font-dm-sans font-normal text-[14px] leading-[20px] text-body-text">
+          <p className="font-dm-sans font-medium uppercase tracking-[1.5px] text-[13px] leading-[20px] text-[#D4A862]">
             Location
           </p>
-          <div className="mt-[12px] flex items-start gap-2 text-body-text font-dm-sans">
-            <span className="mt-0.5 text-primary shrink-0">
+          <div className="mt-[12px] flex items-start gap-2 text-[#FAF6EE] font-dm-sans">
+            <span className="mt-0.5 text-[#D4A862] shrink-0">
               <FooterLocationIcon />
             </span>
             <Link
               href={defaultContact.addressLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-dm-sans font-normal text-[18px] leading-[26px] text-body-text hover:text-primary transition-colors"
+              className="font-dm-sans font-normal text-[18px] leading-[26px] text-[#FAF6EE] hover:text-[#D4A862] transition-colors"
             >
               {address}
             </Link>
@@ -84,20 +84,20 @@ export const LandingFooter: React.FC<Props> = ({
 
         {/* Contact */}
         <div>
-          <p className="font-dm-sans font-normal text-[14px] leading-[20px] text-body-text">
+          <p className="font-dm-sans font-medium uppercase tracking-[1.5px] text-[13px] leading-[20px] text-[#D4A862]">
             Contact
           </p>
-          <div className="mt-[12px] space-y-1 text-body-text font-dm-sans">
+          <div className="mt-[12px] space-y-1 text-[#FAF6EE] font-dm-sans">
             <div className="flex items-start gap-2">
-              <span className="text-primary shrink-0">
+              <span className="text-[#D4A862] shrink-0">
                 <PhoneIcon />
               </span>
-              <div className="flex flex-wrap gap-x-1 font-dm-sans font-normal text-[18px] leading-[26px] text-body-text">
+              <div className="flex flex-wrap gap-x-1 font-dm-sans font-normal text-[18px] leading-[26px] text-[#FAF6EE]">
                 {phones.map((phone, index) => (
                   <span key={phone} className="whitespace-nowrap">
                     <Link
                       href={`tel:${phone.replace(/[\s-]/g, "")}`}
-                      className="hover:text-primary transition-colors"
+                      className="hover:text-[#D4A862] transition-colors"
                     >
                       {phone}
                     </Link>
@@ -107,12 +107,12 @@ export const LandingFooter: React.FC<Props> = ({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-primary shrink-0">
+              <span className="text-[#D4A862] shrink-0">
                 <EmailIcon />
               </span>
               <Link
                 href={`mailto:${contact.email}`}
-                className="font-dm-sans font-normal text-[18px] leading-[26px] text-body-text hover:text-primary transition-colors"
+                className="font-dm-sans font-normal text-[18px] leading-[26px] text-[#FAF6EE] hover:text-[#D4A862] transition-colors"
               >
                 {contact.email}
               </Link>
@@ -124,9 +124,9 @@ export const LandingFooter: React.FC<Props> = ({
 
       {/* Copyright Bar */}
       <SectionWithContainer
-        sectionClassName="bg-primary"
+        sectionClassName="bg-[#EADCC0] border-t border-[#131C15]/20"
         defaultPadding={false}
-        containerClassName="pt-[16px] pb-[16px] flex flex-col sm:flex-row items-center justify-between font-dm-sans font-normal text-[14px] leading-[20px] text-white gap-2 sm:gap-0 text-center sm:text-left"
+        containerClassName="pt-[16px] pb-[16px] flex flex-col sm:flex-row items-center justify-between font-dm-sans font-normal text-[14px] leading-[20px] text-[#1E3824] gap-2 sm:gap-0 text-center sm:text-left"
       >
         <p>© Destinn Dhela Retreat by Jungle Diaries · A Unit of Devine Wild Bloom Resort LLP</p>
         <p>Powered by Fielmente</p>

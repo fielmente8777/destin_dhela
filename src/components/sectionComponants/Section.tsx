@@ -1,4 +1,5 @@
 import React from "react";
+import ScrollReveal from "./ScrollReveal";
 
 interface SectionProps {
   sectionClassName?: string;
@@ -6,6 +7,7 @@ interface SectionProps {
   id?: string;
   style?: React.CSSProperties;
   defaultPadding?: boolean;
+  reveal?: boolean;
 }
 
 const Section: React.FC<SectionProps> = ({
@@ -13,6 +15,7 @@ const Section: React.FC<SectionProps> = ({
   id,
   children,
   defaultPadding = true,
+  reveal = true,
   style = {},
   ...props
 }) => {
@@ -23,7 +26,7 @@ const Section: React.FC<SectionProps> = ({
       style={style}
       {...props}
     >
-      {children}
+      <ScrollReveal enabled={reveal}>{children}</ScrollReveal>
     </section>
   );
 };

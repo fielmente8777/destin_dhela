@@ -60,24 +60,32 @@ export default function PopUpForm() {
         role="dialog"
         aria-modal="true"
         aria-label="Book Now"
-        className="booking-modal relative w-full max-w-[560px] rounded-xl bg-white px-6 pb-7 pt-8 text-dark-main shadow-2xl sm:px-9 sm:pb-9"
+        className="booking-modal relative w-full max-w-[410px] rounded-xl bg-[#EADCC0] border border-[#131C15]/25 p-3 sm:p-4 text-[#131C15] shadow-2xl"
       >
         <button
           type="button"
           onClick={() => setIsOpenFormPopUp(false)}
           aria-label="Close modal"
-          className="absolute right-4 top-4 flex size-9 cursor-pointer items-center justify-center rounded-full bg-[#f3f3f3] text-[#686868] transition-colors hover:bg-[#e5e5e5]"
+          className="absolute right-2.5 top-2.5 flex size-7 cursor-pointer items-center justify-center rounded-full bg-[#EADCC0] border border-[#131C15]/30 text-[#131C15] transition-colors hover:bg-[#131C15] hover:text-[#EADCC0]"
         >
-          <MdClose size={22} />
+          <MdClose size={17} />
         </button>
-        <div className="mb-7 flex justify-center border-b border-sand-border/70 pb-6">
+        <div className="mb-2.5 flex justify-center border-b border-sand-border/70 pb-2.5">
           <Image
             src={landingPageData.hero.logo}
             alt="Destinn Dhela Retreat"
-            width={172}
-            height={90}
-            className="h-[86px] w-[172px] object-contain"
+            width={136}
+            height={60}
+            className="h-[60px] w-[136px] object-contain"
           />
+        </div>
+        <div className="mb-3 text-center">
+          <p className="font-display text-xl text-[#1E3824] leading-snug">
+            Plan Your Corbett Getaway
+          </p>
+          <p className="mt-0.5 text-sm text-[#374238]">
+            Save 15% when you book direct · Free breakfast included
+          </p>
         </div>
         <Form1 gridView />
       </div>

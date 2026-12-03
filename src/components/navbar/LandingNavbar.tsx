@@ -18,7 +18,7 @@ const LandingNavbar = () => {
   }
 
   return (
-    <header className="absolute top-[15px] left-0 right-0 z-40 w-full bg-transparent">
+    <header className="max_screen_width absolute top-[15px] left-0 right-0 z-40 w-full bg-transparent">
       <Container className="flex items-center justify-between">
         {/* Logo */}
         <div className="w-[115px] h-[60px] sm:w-[152px] sm:h-[80px] bg-white rounded-[8px] p-0 shadow-md flex items-center justify-center border border-white/60 shrink-0 overflow-hidden">
@@ -41,9 +41,9 @@ const LandingNavbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Enquire on WhatsApp"
-            className="w-[44px] sm:w-[160px] h-[44px] p-0 sm:px-[16px] sm:py-[12px] rounded-[4px] bg-white border border-primary/40 text-primary hover:bg-gray-50 transition-all text-[14px] leading-[20px] uppercase font-open-sans font-normal shadow-sm flex items-center justify-center sm:gap-[8px] shrink-0 cursor-pointer"
+            className="btn-click w-[44px] sm:w-[160px] h-[44px] p-0 sm:px-[16px] sm:py-[12px] rounded-[4px] bg-white border border-[#131C15]/30 text-[#131C15] hover:opacity-90 text-[14px] leading-[20px] uppercase font-open-sans font-normal shadow-sm flex items-center justify-center sm:gap-[8px] shrink-0 cursor-pointer"
           >
-            <WhatsAppIcon className="w-[24px] h-[24px] sm:w-4 sm:h-4 text-primary shrink-0" />
+            <WhatsAppIcon className="w-[24px] h-[24px] sm:w-4 sm:h-4 shrink-0" />
             <span className="hidden sm:inline whitespace-nowrap">Enquire Now</span>
           </Link>
 
@@ -52,9 +52,9 @@ const LandingNavbar = () => {
             type="button"
             onClick={() => setIsOpenFormPopUp(true)}
             aria-label="Book Now"
-            className="w-[44px] sm:w-[160px] h-[44px] p-0 sm:px-[16px] sm:py-[12px] rounded-[4px] bg-primary hover:bg-[#4d602e] text-white border border-primary transition-all text-[14px] leading-[20px] uppercase font-open-sans font-normal shadow-sm flex items-center justify-center sm:gap-[8px] shrink-0 cursor-pointer"
+            className="btn-click w-[44px] sm:w-[160px] h-[44px] p-0 sm:px-[16px] sm:py-[12px] rounded-[4px] bg-[#131C15] hover:opacity-90 text-white border border-white/40 text-[14px] leading-[20px] uppercase font-open-sans font-normal shadow-sm flex items-center justify-center sm:gap-[8px] shrink-0 cursor-pointer"
           >
-            <BookNowIcon className="w-[20px] h-[20px] sm:w-3.5 sm:h-3.5 text-white shrink-0" />
+            <BookNowIcon className="w-[20px] h-[20px] sm:w-3.5 sm:h-3.5 shrink-0" />
             <span className="hidden sm:inline whitespace-nowrap">Book Now</span>
           </button>
         </div>

@@ -1,101 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #607839;
-  --secondary: #b58a4a;
-  --tertiary: #614b33;
-  --body-text: #6b635e;
-  --body-light: #5e5e5e;
-  --dark-main: #192118;
-  --bg-main: #fdf9ee;
-  --bg-sand: #f5f5eb;
-  --bg-card: #fefdfa;
-  --sand-border: #d6d2c7;
-  --foreground: #192118;
+  --primary: #1E3824;
+  --secondary: #9E7032;
+  --tertiary: #8F6226;
+  --body-text: #374238;
+  --body-light: #4A554A;
+  --dark-main: #131C15;
+  --bg-main: #EADCC0;
+  --bg-sand: #EADCC0;
+  --bg-card: #EADCC0;
+  --sand-border: rgba(19, 28, 21, 0.22);
+  --foreground: #131C15;
 }
 
 @theme inline {
-  --color-primary: #607839;
-  --color-secondary: #b58a4a;
-  --color-tertiary: #614b33;
-  --color-body-text: #6b635e;
-  --color-body-light: #5e5e5e;
-  --color-dark-main: #192118;
-  --color-bg-main: #fdf9ee;
-  --color-bg-sand: #f5f5eb;
-  --color-bg-card: #fefdfa;
-  --color-sand-border: #d6d2c7;
+  --color-primary: #1E3824;
+  --color-secondary: #9E7032;
+  --color-tertiary: #8F6226;
+  --color-body-text: #374238;
+  --color-body-light: #4A554A;
+  --color-dark-main: #131C15;
+  --color-bg-main: #EADCC0;
+  --color-bg-sand: #EADCC0;
+  --color-bg-card: #EADCC0;
+  --color-sand-border: rgba(19, 28, 21, 0.22);
 
-  --font-fraunces: var(--font-fraunces), serif;
-  --font-varela: var(--font-varela), sans-serif;
-  --font-sans: var(--font-inter), sans-serif;
-  --font-dm-sans: var(--font-dm-sans), sans-serif;
-  --font-open-sans: var(--font-open-sans), sans-serif;
-  --font-manrope: var(--font-manrope), sans-serif;
+  --font-display: var(--font-rozha), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-mukta), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-hand: var(--font-kalam), "Segoe Print", "Bradley Hand", cursive;
+  --font-fraunces: var(--font-rozha), Georgia, "Times New Roman", serif;
+  --font-varela: var(--font-rozha), Georgia, "Times New Roman", serif;
+  --font-dm-sans: var(--font-mukta), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-open-sans: var(--font-mukta), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-manrope: var(--font-mukta), "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-html,
+html {
+  width: 100%;
+}
+
 body {
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
   width: 100%;
   color: var(--foreground);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-mukta), "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-/* Custom Typography Utility Classes */
-.font-fraunces {
-  font-family: var(--font-fraunces), serif;
-}
-
+/* Custom Typography Utility Classes (Jungle Diaries Font System) */
+.font-display,
+.font-fraunces,
 .font-varela {
-  font-family: var(--font-varela), sans-serif;
+  font-family: var(--font-rozha), Georgia, "Times New Roman", serif;
 }
 
-.font-inter {
-  font-family: var(--font-inter), sans-serif;
+.font-hand {
+  font-family: var(--font-kalam), "Segoe Print", "Bradley Hand", cursive;
 }
 
-.font-dm-sans {
-  font-family: var(--font-dm-sans), sans-serif;
-}
-
-.font-open-sans {
-  font-family: var(--font-open-sans), sans-serif;
-}
-
+.font-inter,
+.font-dm-sans,
+.font-open-sans,
 .font-manrope {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-mukta), "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 /* Heading Typography Classes with Mobile Optimization */
 .heading-h1 {
-  font-family: var(--font-fraunces), serif;
+  font-family: var(--font-rozha), Georgia, "Times New Roman", serif;
   font-size: 28px;
   line-height: 36px;
 }
 
 .heading-h2 {
-  font-family: var(--font-varela), sans-serif;
+  font-family: var(--font-rozha), Georgia, "Times New Roman", serif;
   font-size: 24px;
   line-height: 32px;
   font-weight: 400;
 }
 
 .heading-h3 {
-  font-family: var(--font-varela), sans-serif;
+  font-family: var(--font-rozha), Georgia, "Times New Roman", serif;
   font-size: 20px;
   line-height: 26px;
 }
 
 .heading-h4 {
-  font-family: var(--font-varela), sans-serif;
+  font-family: var(--font-rozha), Georgia, "Times New Roman", serif;
   font-size: 18px;
   line-height: 24px;
 }
 
 .heading-h5 {
-  font-family: var(--font-varela), sans-serif;
+  font-family: var(--font-rozha), Georgia, "Times New Roman", serif;
   font-size: 16px;
   line-height: 22px;
 }
@@ -137,22 +134,23 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #eeeedc;
+  background: #EADCC0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b58a4a;
+  background: #131C15;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #30402a;
+  background: #131C15;
 }
 
-/* Full-width section backgrounds, with the same bounded content as Jungle Diaries. */
+/* Max screen width & bounded content width */
 .max_screen_width {
+  max-width: 1600px;
   width: 100%;
-  max-width: none;
+  margin-inline: auto;
 }
 
 .max_width {
@@ -175,7 +173,7 @@ html {
   align-items: start;
   gap: 12px;
   width: 100%;
-  font-family: var(--font-open-sans), sans-serif;
+  font-family: var(--font-mukta), "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 16px;
 }
 .booking-form--banner {
@@ -183,7 +181,7 @@ html {
 }
 .booking-form--popup {
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 12px;
 }
 .booking-field-group {
   min-width: 0;
@@ -194,10 +192,10 @@ html {
   gap: 10px;
   min-height: 64px;
   padding: 12px 18px;
-  border: 1px solid transparent;
+  border: 1px solid rgba(19, 28, 21, 0.35);
   border-radius: 22px;
-  background: #f7f7f7;
-  color: #6b635e;
+  background: #FAF6EE;
+  color: #131C15;
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
@@ -205,7 +203,7 @@ html {
 .booking-field > span {
   display: flex;
   flex-shrink: 0;
-  color: #614b33;
+  color: #131C15;
 }
 .booking-field input,
 .booking-field select {
@@ -213,16 +211,16 @@ html {
   min-width: 0;
   outline: none;
   background: transparent;
-  color: #4d4d4d;
+  color: #131C15;
   font-size: 16px;
 }
 .booking-field input::placeholder {
-  color: #7b7b7b;
+  color: rgba(19, 28, 21, 0.65);
   opacity: 1;
 }
 .booking-field:focus-within {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px #60783918;
+  box-shadow: 0 0 0 3px #131C1525;
 }
 .booking-field:has([aria-invalid="true"]) {
   border-color: #b52e2e;
@@ -235,6 +233,8 @@ html {
   line-height: 20px;
 }
 .booking-submit {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -243,15 +243,43 @@ html {
   min-height: 64px;
   padding: 14px 20px;
   border-radius: 22px;
-  background: #20251d;
-  color: white;
+  background: #131C15;
+  color: #FFFFFF;
   text-transform: uppercase;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
 }
 .booking-submit:hover {
-  background: #40532d;
+  opacity: 0.92;
+}
+.booking-submit:active {
+  transform: scale(0.97);
+}
+.booking-submit::after,
+.btn-click::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 10%, transparent 65%);
+  opacity: 0;
+  transform: scale(0);
+  transition: transform 0.45s ease-out, opacity 0.45s ease-out;
+  pointer-events: none;
+}
+.booking-submit:active::after,
+.btn-click:active::after {
+  transform: scale(2.5);
+  opacity: 1;
+  transition: 0s;
+}
+.btn-click {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-click:active {
+  transform: scale(0.95);
 }
 .booking-submit:disabled {
   opacity: 0.65;
@@ -261,26 +289,28 @@ html {
   display: flex;
 }
 .booking-form--popup .booking-field {
-  min-height: 56px;
-  border: 1px solid #e2e2e2;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid rgba(19, 28, 21, 0.35);
   border-radius: 6px;
-  background: #fff;
+  background: #FAF6EE;
 }
 .booking-form--popup .booking-submit {
-  min-height: 56px;
-  margin-top: 6px;
+  min-height: 48px;
+  margin-top: 4px;
   border-radius: 6px;
-  background: var(--primary);
+  background: #131C15;
+  color: #FFFFFF;
 }
 .booking-form--popup .booking-submit:hover {
-  background: #4d602e;
+  opacity: 0.9;
 }
 .booking-calendar {
   z-index: 1000 !important;
 }
 .booking-calendar .react-datepicker {
   border-color: var(--sand-border);
-  font-family: var(--font-open-sans), sans-serif;
+  font-family: var(--font-mukta), "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 .booking-calendar .react-datepicker__header {
   background: var(--bg-sand);
@@ -290,10 +320,10 @@ html {
 .booking-calendar .react-datepicker__day--in-range,
 .booking-calendar .react-datepicker__day--keyboard-selected {
   background: var(--primary);
-  color: #fff;
+  color: #EADCC0;
 }
 .booking-calendar .react-datepicker__day--in-selecting-range {
-  background: #60783950;
+  background: #131C1550;
 }
 
 .gallery-carousel {
@@ -313,50 +343,55 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   transform: translateY(-50%);
   border-radius: 50%;
-  border: 1px solid #d6d2c7;
-  background: #fff;
-  color: #192118;
-  box-shadow: 0 3px 16px #0002;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 .gallery-control:hover {
-  background: #fdf9ee;
+  transform: translateY(-50%) scale(1.06);
+}
+.gallery-control:active {
+  transform: translateY(-50%) scale(0.95);
 }
 .gallery-control--prev {
-  left: 22%;
+  left: 15%;
 }
 .gallery-control--next {
-  right: 22%;
+  right: 15%;
 }
 .gallery-control svg {
-  width: 19px;
-  height: 19px;
-  fill: currentColor;
+  width: 40px;
+  height: 40px;
 }
 .signature-experience {
   width: 100%;
+  max-width: none;
+  margin-inline: auto;
   height: 480px;
 }
 .signature-experience-fade {
   background: linear-gradient(
     90deg,
-    #fff 0%,
-    #fff 29%,
-    #ffffffef 39%,
-    #ffffffa3 51%,
-    #ffffff18 66%,
-    transparent 78%
+    #131C15 0%,
+    #131C15 22%,
+    #131C15ef 31%,
+    #131C15a3 42%,
+    #131C1518 56%,
+    transparent 68%
   );
 }
 .reviews-slider .swiper-wrapper {
   align-items: stretch;
 }
 .experience-highlight {
-  border-right: 1px solid var(--sand-border);
+  border-right: 1px solid #2E3E31;
 }
 .experience-highlight:nth-child(2n),
 .experience-highlight:last-child {
@@ -364,7 +399,7 @@ html {
 }
 @media (min-width: 768px) {
   .experience-highlight:nth-child(2n) {
-    border-right: 1px solid var(--sand-border);
+    border-right: 1px solid #2E3E31;
   }
   .experience-highlight:nth-child(3n),
   .experience-highlight:last-child {
@@ -373,7 +408,7 @@ html {
 }
 @media (min-width: 1024px) {
   .experience-highlight:nth-child(3n) {
-    border-right: 1px solid var(--sand-border);
+    border-right: 1px solid #2E3E31;
   }
   .experience-highlight:last-child {
     border-right: 0;
@@ -397,10 +432,10 @@ html {
 }
 @media (max-width: 1023px) {
   .gallery-control--prev {
-    left: 21%;
+    left: 14%;
   }
   .gallery-control--next {
-    right: 21%;
+    right: 14%;
   }
   .signature-experience {
     height: 650px;
@@ -412,10 +447,10 @@ html {
   .signature-experience-fade {
     background: linear-gradient(
       180deg,
-      white 0%,
-      white 40%,
-      #fffffff2 48%,
-      #ffffff50 64%,
+      #131C15 0%,
+      #131C15 40%,
+      #131C15f2 48%,
+      #131C1550 64%,
       transparent 76%
     );
   }
@@ -469,10 +504,10 @@ html {
   .signature-experience-fade {
     background: linear-gradient(
       180deg,
-      white 0%,
-      white 45%,
-      #ffffffe8 54%,
-      #ffffff40 70%,
+      #131C15 0%,
+      #131C15 45%,
+      #131C15e8 54%,
+      #131C1540 70%,
       transparent 85%
     );
   }
