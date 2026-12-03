@@ -22,17 +22,17 @@ export function Gallery({ data }: { data: GalleryProps }) {
     <Section
       id="gallery"
       defaultPadding={false}
-      sectionClassName="overflow-hidden border-b border-[#2B3B2E] bg-[#131C15] py-10 sm:py-14"
+      sectionClassName="overflow-hidden border-b border-sand-border bg-[#EADCC0] py-10 sm:py-14"
     >
       <Container>
         <div className="mb-7 text-center sm:mb-9">
-          <p className="mb-3 font-dm-sans text-sm font-medium tracking-[2px] text-[#D4A862]">
+          <p className="mb-3 font-dm-sans text-sm font-medium tracking-[2px] text-[#8F6226]">
             {data.tag}
           </p>
-          <h2 className="heading-h2 !text-2xl text-[#FAF6EE] sm:!text-[32px] sm:!leading-10">
+          <h2 className="heading-h2 !text-2xl text-[#1E3824] sm:!text-[32px] sm:!leading-10">
             {data.heading}
           </h2>
-          <p className="mt-3 font-manrope text-base text-[#C9D1C8]">
+          <p className="mt-3 font-manrope text-base text-[#374238]">
             {data.subtext}
           </p>
         </div>
@@ -48,7 +48,7 @@ export function Gallery({ data }: { data: GalleryProps }) {
             preventInteractionOnTransition
             coverflowEffect={{
               rotate: 0,
-              stretch: 16,
+              stretch: "24%",
               depth: 260,
               modifier: 2.2,
               slideShadows: false,
@@ -61,21 +61,21 @@ export function Gallery({ data }: { data: GalleryProps }) {
               1024: { slidesPerView: 1.38, spaceBetween: 24 },
             }}
             autoplay={{ delay: 3000, disableOnInteraction: false }}
-            className="w-full !overflow-hidden"
+            className="w-full !overflow-visible"
           >
             {data.images.map((src, index) => (
               <SwiperSlide
                 key={src}
                 className="flex items-center justify-center"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg shadow-lg group/slide">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-lg [transform:translateZ(0)] group/slide">
                   <Image
                     src={src}
                     alt={`Destinn Dhela Gallery ${index + 1}`}
                     fill
                     loading="eager"
                     sizes="(max-width: 767px) 100vw, 720px"
-                    className="rounded-lg object-cover transition-transform duration-700 ease-out group-hover/slide:scale-105"
+                    className="rounded-2xl object-cover transition-transform duration-700 ease-out group-hover/slide:scale-105"
                     draggable={false}
                   />
                 </div>
@@ -104,7 +104,7 @@ export function Gallery({ data }: { data: GalleryProps }) {
           )}
         </div>
         <div className="mt-7 flex justify-center sm:mt-8">
-          <SectionActionButtons section="Gallery" theme="dark" />
+          <SectionActionButtons section="Gallery" />
         </div>
       </Container>
     </Section>

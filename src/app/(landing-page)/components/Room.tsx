@@ -45,16 +45,16 @@ export const Room: React.FC<Props> = ({ data }) => {
   return (
     <SectionWithContainer
       sectionId="accommodation"
-      sectionClassName="bg-[#EADCC0] text-[#131C15] border-b border-sand-border"
+      sectionClassName="bg-[#131C15] text-[#FAF6EE] border-b border-[#2B3B2E]"
       defaultPadding={false}
       containerClassName="pt-12 sm:pt-16 md:pt-[88px] pb-12 sm:pb-16 md:pb-[88px]"
     >
       {/* Mobile Header */}
       <div className="lg:hidden flex flex-col mb-6">
-        <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#8F6226] font-medium font-dm-sans">
+        <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-dm-sans">
           {data.tag}
         </p>
-        <h2 className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl text-[#1E3824] leading-tight">
+        <h2 className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl text-[#FAF6EE] leading-tight">
           {data.heading}
         </h2>
       </div>
@@ -62,7 +62,7 @@ export const Room: React.FC<Props> = ({ data }) => {
       <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
         {/* Room Image Swiper + Thumbnail Controls */}
         <div className="w-full min-w-0 flex flex-col">
-          <div className="relative w-full h-[360px] sm:h-[460px] lg:h-[580px] rounded-[8px] overflow-hidden shadow-sm group">
+          <div className="relative w-full h-[360px] sm:h-[460px] lg:h-[580px] rounded-2xl overflow-hidden shadow-sm group">
             <Swiper
               modules={[Navigation, Autoplay]}
               slidesPerView={1}
@@ -80,14 +80,14 @@ export const Room: React.FC<Props> = ({ data }) => {
                 setActiveIndex(idx);
                 syncThumb(idx);
               }}
-              className="w-full h-full rounded-[8px]"
+              className="w-full h-full rounded-2xl"
             >
               {images.map((img, idx) => {
                 const isPortrait = Boolean(portraitMap[img]);
                 return (
                   <SwiperSlide
                     key={idx}
-                    className={`relative w-full h-full overflow-hidden rounded-[8px] ${
+                    className={`relative w-full h-full overflow-hidden rounded-2xl ${
                       isPortrait ? "bg-black" : ""
                     }`}
                   >
@@ -106,7 +106,7 @@ export const Room: React.FC<Props> = ({ data }) => {
                       }}
                       className={`${
                         isPortrait ? "object-contain" : "object-cover"
-                      } object-center rounded-[8px] transition-transform duration-700 ease-out group-hover:scale-105`}
+                      } object-center rounded-2xl transition-transform duration-700 ease-out group-hover:scale-105`}
                     />
                   </SwiperSlide>
                 );
@@ -122,7 +122,7 @@ export const Room: React.FC<Props> = ({ data }) => {
                 type="button"
                 onClick={() => swiperInstance?.slidePrev()}
                 aria-label="Previous room photo"
-                className="shrink-0 p-1.5 text-[#1E3824] hover:text-[#8F6226] transition-colors cursor-pointer"
+                className="shrink-0 p-1.5 text-[#E8BD3A] hover:text-[#FAF6EE] transition-colors cursor-pointer"
               >
                 <svg
                   width="26"
@@ -172,8 +172,8 @@ export const Room: React.FC<Props> = ({ data }) => {
                           aria-current={isActive ? "true" : undefined}
                           className={`relative block w-full h-10 sm:h-12 overflow-hidden rounded-[4px] transition-all cursor-pointer group/thumb ${
                             isActive
-                              ? "border-2 border-[#1E3824] opacity-100 shadow-xs"
-                              : "border border-[#131C15]/25 opacity-60 hover:opacity-100"
+                              ? "border-2 border-[#E8BD3A] opacity-100 shadow-xs"
+                              : "border border-[#EADCC0]/25 opacity-60 hover:opacity-100"
                           }`}
                         >
                           <Image
@@ -192,14 +192,14 @@ export const Room: React.FC<Props> = ({ data }) => {
 
               {/* Counter + Next Arrow */}
               <div className="shrink-0 flex items-center gap-3 sm:gap-5">
-                <span className="font-dm-sans text-xs sm:text-sm font-medium text-[#374238] tabular-nums">
+                <span className="font-dm-sans text-xs sm:text-sm font-medium text-[#C9D1C8] tabular-nums">
                   {activeIndex + 1}/{images.length}
                 </span>
                 <button
                   type="button"
                   onClick={() => swiperInstance?.slideNext()}
                   aria-label="Next room photo"
-                  className="shrink-0 p-1.5 text-[#1E3824] hover:text-[#8F6226] transition-colors cursor-pointer"
+                  className="shrink-0 p-1.5 text-[#E8BD3A] hover:text-[#FAF6EE] transition-colors cursor-pointer"
                 >
                   <svg
                     width="26"
@@ -227,16 +227,16 @@ export const Room: React.FC<Props> = ({ data }) => {
         <div className="w-full min-w-0 flex flex-col">
           {/* Desktop Header */}
           <div className="hidden lg:flex flex-col">
-            <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#8F6226] font-medium font-dm-sans">
+            <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-dm-sans">
               {data.tag}
             </p>
-            <h2 className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-[#1E3824] leading-tight lg:leading-[48px]">
+            <h2 className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-[#FAF6EE] leading-tight lg:leading-[48px]">
               {data.heading}
             </h2>
           </div>
 
           {/* Subtext */}
-          <p className="mt-0 lg:mt-[32px] text-base sm:text-[20px] text-[#374238] font-dm-sans font-normal leading-[30px]">
+          <p className="mt-0 lg:mt-[32px] text-base sm:text-[20px] text-[#C9D1C8] font-dm-sans font-normal leading-[30px]">
             {data.subtext}
           </p>
 
@@ -245,9 +245,9 @@ export const Room: React.FC<Props> = ({ data }) => {
             {data.bullets.map((bullet, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-3 text-sm sm:text-[18px] leading-[26px] text-[#1E3824] font-dm-sans font-normal"
+                className="flex items-start gap-3 text-sm sm:text-[18px] leading-[26px] text-[#EADCC0] font-dm-sans font-normal"
               >
-                <span className="shrink-0 mt-1 text-[#9E7032]">
+                <span className="shrink-0 mt-1 text-[#E8BD3A]">
                   <AccommodationIcon />
                 </span>
                 <span>{bullet}</span>
@@ -257,7 +257,7 @@ export const Room: React.FC<Props> = ({ data }) => {
 
           {/* Action Buttons */}
           <div className="mt-[24px] lg:mt-[32px] flex justify-center lg:justify-start w-full">
-            <SectionActionButtons section="Accommodation" theme="light" />
+            <SectionActionButtons section="Accommodation" theme="dark" />
           </div>
         </div>
       </div>

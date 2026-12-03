@@ -1,13 +1,13 @@
 import {
   LuBedDouble,
   LuWaves,
-  LuBadgePercent,
+  LuTelescope,
   LuTrees,
   LuUtensils,
 } from "react-icons/lu";
 import { Container, Section } from "@/src/components/sectionComponants";
 
-const icons = [LuBedDouble, LuWaves, LuBadgePercent, LuTrees, LuUtensils];
+const icons = [LuBedDouble, LuWaves, LuTelescope, LuTrees, LuUtensils];
 
 export default function SlidingTitle({
   items,
@@ -15,20 +15,23 @@ export default function SlidingTitle({
   items: { title: string }[];
 }) {
   return (
-    <Section defaultPadding={false} sectionClassName="bg-[#131C15] text-[#FAF6EE] border-y border-[#2B3B2E] py-7 sm:py-10">
+    <Section
+      defaultPadding={false}
+      sectionClassName="bg-[#EADCC0] border-y border-sand-border py-8 sm:py-10"
+    >
       <Container>
-        <ul className="experience-highlights grid grid-cols-2 gap-y-6 md:grid-cols-3 lg:grid-cols-5">
+        <ul className="flex flex-wrap lg:flex-nowrap items-stretch justify-center gap-3.5 sm:gap-4">
           {items.map((item, index) => {
             const Icon = icons[index % icons.length];
             return (
               <li
                 key={item.title}
-                className="experience-highlight flex min-w-0 flex-col items-center px-4 py-3 text-center last:col-span-2 md:last:col-span-1 lg:px-5"
+                className="group flex w-full min-[480px]:w-[calc(50%-7px)] md:w-[calc(33.333%-11px)] lg:w-auto lg:flex-1 min-w-0 flex-col items-center justify-start rounded-2xl border border-[#2B3B2E] bg-[#131C15] px-5 py-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E8BD3A]/50 hover:shadow-md"
               >
-                <span className="mb-4 flex size-14 items-center justify-center rounded-full bg-[#EADCC0] text-[#131C15]">
-                  <Icon size={26} strokeWidth={1.5} aria-hidden="true" />
+                <span className="mb-4 flex size-12 shrink-0 items-center justify-center rounded-full border border-[#E8BD3A]/40 bg-[#E8BD3A]/15 text-[#E8BD3A] transition-transform duration-300 group-hover:scale-105">
+                  <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
                 </span>
-                <p className="max-w-[240px] font-dm-sans text-base font-medium leading-6 text-[#FAF6EE] lg:text-lg">
+                <p className="max-w-[210px] font-dm-sans text-sm font-medium leading-6 text-[#FAF6EE] sm:text-base">
                   {item.title}
                 </p>
               </li>

@@ -36,18 +36,18 @@ export const Dining: React.FC<Props> = ({ data }) => {
   return (
     <SectionWithContainer
       sectionId="dining"
-      sectionClassName="bg-[#EADCC0] border-b border-sand-border"
+      sectionClassName="bg-[#131C15] text-[#FAF6EE] border-b border-[#2B3B2E]"
       defaultPadding={false}
       containerClassName="pt-12 sm:pt-16 md:pt-[87px] pb-12 sm:pb-16 md:pb-[135px]"
     >
       {/* Mobile Header */}
       <div className="lg:hidden flex flex-col mb-6">
-        <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#8F6226] font-medium font-dm-sans">
+        <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-dm-sans">
           {data.tag}
         </p>
 
         <h2
-          className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl text-[#1E3824] leading-tight"
+          className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl text-[#FAF6EE] leading-tight"
           dangerouslySetInnerHTML={{ __html: data.heading }}
         />
       </div>
@@ -57,22 +57,22 @@ export const Dining: React.FC<Props> = ({ data }) => {
         <div className="w-full min-w-0 flex flex-col order-2 lg:order-1">
           {/* Desktop Header */}
           <div className="hidden lg:flex flex-col">
-            <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#8F6226] font-medium font-dm-sans">
+            <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-dm-sans">
               {data.tag}
             </p>
 
             <h2
-              className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-[#1E3824] leading-tight lg:leading-[48px]"
+              className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-[#FAF6EE] leading-tight lg:leading-[48px]"
               dangerouslySetInnerHTML={{ __html: data.heading }}
             />
 
-            <p className="mt-[40px] text-base sm:text-[18px] text-[#374238] font-dm-sans font-normal leading-[26px]">
+            <p className="mt-[40px] text-base sm:text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-[26px]">
               {data.description}
             </p>
           </div>
 
           {/* Mobile Description */}
-          <p className="lg:hidden mt-0 text-base sm:text-[18px] text-[#374238] font-dm-sans font-normal leading-[26px]">
+          <p className="lg:hidden mt-0 text-base sm:text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-[26px]">
             {data.description}
           </p>
 
@@ -83,22 +83,22 @@ export const Dining: React.FC<Props> = ({ data }) => {
                 key={idx}
                 className={`w-full min-w-0 sm:flex-1 pt-[27px] border-t-2 flex flex-col ${
                   outlet.type === "dining"
-                    ? "border-[#1E3824]"
-                    : "border-[#9E7032]"
+                    ? "border-[#FAF6EE]/40"
+                    : "border-[#E8BD3A]"
                 }`}
               >
                 {/* Icon */}
-                <div className="w-6 h-6 flex items-center justify-start text-[#9E7032]">
+                <div className="w-6 h-6 flex items-center justify-start text-[#E8BD3A]">
                   {outlet.type === "dining" ? <ForkIcon /> : <CharmIcon />}
                 </div>
 
-                <h3 className="mt-[28px] font-varela font-normal text-[24px] leading-[32px] capitalize text-[#1E3824]">
+                <h3 className="mt-[28px] font-varela font-normal text-[24px] leading-[32px] capitalize text-[#FAF6EE]">
                   {outlet.title}
                 </h3>
-                <p className="mt-[8px] font-dm-sans font-normal italic text-[14px] leading-[20px] text-[#8F6226]">
+                <p className="mt-[8px] font-dm-sans font-normal italic text-[14px] leading-[20px] text-[#E8BD3A]">
                   {outlet.subtitle}
                 </p>
-                <p className="mt-[21px] font-inter font-normal not-italic text-[14px] leading-[20px] text-[#374238]">
+                <p className="mt-[21px] font-inter font-normal not-italic text-[14px] leading-[20px] text-[#C9D1C8]">
                   {outlet.description}
                 </p>
               </div>
@@ -107,13 +107,14 @@ export const Dining: React.FC<Props> = ({ data }) => {
 
           {/* Action Buttons */}
           <div className="mt-[38px] flex justify-center lg:justify-start w-full">
-            <SectionActionButtons section="Dining" />
+            <SectionActionButtons section="Dining" theme="dark" />
           </div>
         </div>
 
         {/* Dining Image Slider */}
-        <div className="relative w-full min-w-0 h-[320px] sm:h-[460px] lg:h-[655px] rounded-[8px] overflow-hidden shadow-sm order-1 lg:order-2 group">
+        <div className="relative w-full min-w-0 h-[320px] sm:h-[460px] lg:h-[655px] rounded-2xl overflow-hidden shadow-sm order-1 lg:order-2 group">
           <Swiper
+            key={images.join("|")}
             modules={[Navigation, Autoplay]}
             slidesPerView={1}
             spaceBetween={0}
@@ -126,7 +127,7 @@ export const Dining: React.FC<Props> = ({ data }) => {
             }}
             onSwiper={(swiper) => setSwiperInstance(swiper)}
             onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-            className="w-full h-full rounded-[8px]"
+            className="w-full h-full rounded-2xl"
           >
             {images.map((img, idx) => (
               <SwiperSlide key={idx} className="relative w-full h-full overflow-hidden">
@@ -135,7 +136,7 @@ export const Dining: React.FC<Props> = ({ data }) => {
                   alt={`Dining at Destinn Dhela ${idx + 1}`}
                   fill
                   sizes="(max-width: 1023px) 100vw, 50vw"
-                  className="object-cover object-center rounded-[8px] transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="object-cover object-center rounded-2xl transition-transform duration-700 ease-out group-hover:scale-105"
                   priority={idx === 0}
                 />
               </SwiperSlide>

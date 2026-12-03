@@ -45,7 +45,8 @@ export interface SafariStepItem {
 export interface SafariStargazingProps {
   tag: string;
   heading: string;
-  image: string;
+  image?: string;
+  images?: string[];
   steps: SafariStepItem[];
 }
 
@@ -134,7 +135,7 @@ export const landingPageData: LandingPageDataProps = {
     description:
       'Green mornings, safari days, rooftop swims and star filled nights at a<br class="hidden sm:inline" /> comfortable retreat made for time together.',
     benefits:
-      "Save 15% when you book direct · Free cancellation on most dates*",
+      "Save 15% when you book direct + free complimentary breakfast",
     images: [
       "/banner-new-dx.webp",
       "/new/banner2.webp",
@@ -147,7 +148,7 @@ export const landingPageData: LandingPageDataProps = {
   step: [
     { title: "450 sq. ft. Spacious Rooms" },
     { title: "Rooftop Infinity Pool" },
-    { title: "Direct Booking Offer: Save 15% + Free Breakfast" },
+    { title: "Rooftop Stargazing Sessions" },
     { title: "20 min. to Destinn Dhela Safari Gate" },
     { title: "Kumaoni & Multi-cuisine Dining" },
   ],
@@ -207,7 +208,15 @@ export const landingPageData: LandingPageDataProps = {
   safariStargazing: {
     tag: "FROM SAFARI TO STARGAZING",
     heading: "A Full Day Of Corbett, All<br />In One Stay.",
-    image: "/new/ref-gallery-k.webp",
+    image: "/ref-gallery-d.webp",
+    images: [
+      "/ref-gallery-d.webp",
+      "/new/banner2.webp",
+      "/new/ref-gallery-k.webp",
+      "/new/rooftop-stargazing.jpg",
+      "/new/ref-gallery-i.webp",
+      "/banner-new-dx.webp",
+    ],
     steps: [
       {
         step: "01",
@@ -247,8 +256,15 @@ export const landingPageData: LandingPageDataProps = {
     heading: "Good Days Deserve<br />Memorable Meals.",
     description:
       "Sir Jim's Dining serves multi-cuisine comfort and Kumaoni flavours, while Jim's Sky Grill turns dinner into a rooftop evening. Indoor games, gardens and gathering spaces make room for families and small celebrations.",
-    image: "/new/restaurant.webp",
-    images: ["/new/restaurant.webp", "/food&together-sir-jim.webp"],
+    image: "/food&together-sir-jim.webp",
+    images: [
+      "/food&together-sir-jim.webp",
+      "/new/restaurant.webp",
+      "/new/ref-gallery-k.webp",
+      "/new/new-food-a.webp",
+      "/new/food.webp",
+      "/new/new-food-b.webp",
+    ],
     outlets: [
       {
         type: "dining",

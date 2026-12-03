@@ -1,6 +1,6 @@
 import ImageB from "../components/banners/Image";
 import SlidingTitle from "../components/sliders/SlidingTitle";
-import Form1 from "../components/forms/Form1";
+import BookingFormCard from "../components/forms/BookingFormCard";
 import { SectionWithContainer } from "../components/sectionComponants";
 import { landingPageData } from "./(landing-page)/components/pagedata";
 import { About } from "./(landing-page)/components/About";
@@ -17,7 +17,7 @@ import LandingFooter from "../components/footer/LandingFooter";
 export default function LandingPage() {
   return (
     <div className="w-full min-h-screen flex justify-center">
-      <main className="max_screen_width min-h-screen text-[#131C15] bg-[#EADCC0] font-sans flex flex-col w-full mx-auto overflow-x-clip">
+      <main className="min-h-screen text-[#131C15] bg-[#EADCC0] font-sans flex flex-col w-full mx-auto overflow-x-clip">
         {/* Hero Banner */}
         <ImageB hero={landingPageData.hero} />
 
@@ -25,19 +25,10 @@ export default function LandingPage() {
         <SectionWithContainer
           defaultPadding={false}
           reveal={false}
-          sectionClassName="relative z-30 -mt-12 pb-4 sm:-mt-14 sm:pb-6"
-          containerClassName="flex flex-col"
+          sectionClassName="relative flow-root bg-[#131C15] pb-5 sm:pb-7"
+          containerClassName="relative z-30 -mt-12 sm:-mt-14 flex flex-col"
         >
-          <div
-            id="form"
-            className="w-full rounded-t-[24px] bg-[#EADCC0] border border-b-0 border-[#131C15]/25 p-4 shadow-[0_-8px_35px_rgba(0,0,0,0.06)] sm:p-5"
-          >
-            <Form1 />
-          </div>
-          <p
-            className="rounded-b-[24px] bg-[#131C15] px-5 py-4 text-center font-open-sans text-sm leading-6 text-[#EADCC0] sm:text-base"
-            dangerouslySetInnerHTML={{ __html: landingPageData.hero.benefits }}
-          />
+          <BookingFormCard id="form" benefits={landingPageData.hero.benefits} />
         </SectionWithContainer>
 
         <SlidingTitle items={landingPageData.step} />
@@ -72,6 +63,7 @@ export default function LandingPage() {
         <LandingFooter
           data={landingPageData.contact}
           heroLogo={landingPageData.hero.logo}
+          benefits={landingPageData.hero.benefits}
         />
       </main>
     </div>

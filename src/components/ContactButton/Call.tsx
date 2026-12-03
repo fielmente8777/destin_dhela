@@ -21,9 +21,9 @@ function Call({ callNumber }: { callNumber: string | string[] }) {
         href={`tel:${formattedNumber}`}
         target="_blank"
         rel="noreferrer"
-        className="w-12 h-12 rounded-full flex items-center justify-center bg-[#131C15] hover:opacity-90 text-[#EADCC0] border border-[#EADCC0]/30 hover:shadow-2xl transition-all"
+        className="w-12 h-12 rounded-full flex items-center justify-center bg-blue-700 hover:bg-primary text-white/95 hover:shadow-2xl transition-all"
       >
-        <IoCall size={29} color="#EADCC0" />
+        <IoCall size={29} color="white" />
         <span className="sr-only">call</span>
       </Link>
     </div>
