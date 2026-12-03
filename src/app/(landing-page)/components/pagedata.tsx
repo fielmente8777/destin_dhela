@@ -287,7 +287,7 @@ export const landingPageData: LandingPageDataProps = {
     heading:
       '<span class="sm:whitespace-nowrap">Close To Ramnagar. Convenient</span><br class="hidden sm:block" /> For Destinn Dhela.',
     subtext:
-      "Practical distances, not just \"in the middle of nature\", here's exactly what's nearby",
+      "Practical distances, not just \"in the middle of nature\", here's exactly what's nearby.",
     matrix: [
       { place: "Ramnagar town", distance: "≈ 4 km" },
       { place: "Ramnagar railway station", distance: "≈ 4 km" },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Autoplay, Keyboard } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
@@ -35,11 +35,122 @@ const GoogleIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   </svg>
 );
 
+const COLLAPSED_QUOTE_CHARS = 114;
+
+function splitQuotePreview(quote: string): {
+  head: string;
+  tail: string;
+  isTruncated: boolean;
+} {
+  const normalized = quote.replace(/\s+/g, " ").trim();
+  if (normalized.length <= COLLAPSED_QUOTE_CHARS) {
+    return { head: normalized, tail: "", isTruncated: false };
+  }
+
+  const slice = normalized.slice(0, COLLAPSED_QUOTE_CHARS);
+  const lastSpace = slice.lastIndexOf(" ");
+  const splitIndex = lastSpace > 60 ? lastSpace : COLLAPSED_QUOTE_CHARS;
+  const rawHead = normalized.slice(0, splitIndex);
+  const head = rawHead.replace(/[,.;:!\s]+$/, "");
+  const tail = normalized.slice(head.length);
+
+  return {
+    head,
+    tail,
+    isTruncated: tail.trim().length > 0,
+  };
+}
+
+function ReviewQuote({
+  id,
+  quote,
+  isExpanded,
+  onToggle,
+}: {
+  id: string;
+  quote: string;
+  isExpanded: boolean;
+  onToggle: () => void;
+}) {
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const { head, tail, isTruncated } = splitQuotePreview(quote);
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || !el.style.maxHeight) return;
+
+    const frame = requestAnimationFrame(() => {
+      el.style.maxHeight = `${el.scrollHeight}px`;
+    });
+
+    const handleTransitionEnd = (event: TransitionEvent) => {
+      if (event.propertyName === "max-height") {
+        el.style.maxHeight = "";
+      }
+    };
+
+    el.addEventListener("transitionend", handleTransitionEnd);
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener("transitionend", handleTransitionEnd);
+    };
+  }, [isExpanded]);
+
+  const handleToggle = () => {
+    const el = boxRef.current;
+    if (el) {
+      el.style.maxHeight = `${el.offsetHeight}px`;
+    }
+    onToggle();
+  };
+
+  return (
+    <div
+      ref={boxRef}
+      className="overflow-hidden transition-[max-height] duration-300 ease-in-out"
+    >
+      <blockquote
+        id={id}
+        className="mt-1 font-dm-sans text-[16px] leading-relaxed text-[#374238]"
+      >
+        {head}
+        {isTruncated && (
+          <>
+            {isExpanded ? (
+              <span className="review-tail-reveal">{tail} </span>
+            ) : (
+              "... "
+            )}
+            <button
+              type="button"
+              aria-expanded={isExpanded}
+              aria-controls={id}
+              onClick={handleToggle}
+              className="ml-1 inline cursor-pointer text-sm font-semibold uppercase tracking-wider text-[#1E3824] underline underline-offset-4 transition-colors duration-200 hover:text-[#8F6226]"
+            >
+              {isExpanded ? "READ LESS" : "READ MORE"}
+            </button>
+          </>
+        )}
+      </blockquote>
+    </div>
+  );
+}
+
 export function Reviews() {
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [expandedAuthor, setExpandedAuthor] = useState<string | null>(null);
   const loopReviews = [...guestReviews, ...guestReviews];
+
+  useEffect(() => {
+    if (!swiper?.autoplay) return;
+    if (expandedAuthor) {
+      swiper.autoplay.stop();
+    } else {
+      swiper.autoplay.start();
+    }
+  }, [swiper, expandedAuthor]);
 
   return (
     <Section
@@ -101,9 +212,10 @@ export function Reviews() {
         >
           {loopReviews.map((review, idx) => {
             const initial = review.author.trim().charAt(0).toUpperCase() || "G";
+            const isExpanded = expandedAuthor === review.author;
             return (
               <SwiperSlide key={`${review.author}-${idx}`} className="!h-auto py-2">
-                <figure className="review-card group flex h-full min-h-[290px] flex-col rounded-2xl border border-[#131C15]/15 bg-[#EADCC0] p-6 text-[#131C15] shadow-md transition-transform duration-300 hover:-translate-y-1">
+                <figure className="review-card group flex h-full min-h-[270px] flex-col rounded-2xl border border-[#131C15]/15 bg-[#EADCC0] p-6 text-[#131C15] shadow-md transition-transform duration-300 hover:-translate-y-1">
                   <div className="mb-4 flex items-center justify-between gap-4">
                     <div
                       className="flex gap-1 text-[#E8BD3A]"
@@ -126,30 +238,14 @@ export function Reviews() {
                     &ldquo;
                   </span>
 
-                  <blockquote
-                    id={`review-${review.author.replace(/\W/g, "-")}`}
-                    className={`mt-1 font-dm-sans text-[15px] leading-relaxed text-[#374238] ${expandedAuthor === review.author ? "" : "line-clamp-4"}`}
-                  >
-                    {review.quote}
-                  </blockquote>
-
-                  {review.quote.length > 180 && (
-                    <button
-                      type="button"
-                      aria-expanded={expandedAuthor === review.author}
-                      aria-controls={`review-${review.author.replace(/\W/g, "-")}`}
-                      onClick={() =>
-                        setExpandedAuthor(
-                          expandedAuthor === review.author ? null : review.author
-                        )
-                      }
-                      className="mt-2 self-start cursor-pointer text-xs font-semibold uppercase tracking-wider text-[#1E3824] underline underline-offset-4 hover:text-[#8F6226]"
-                    >
-                      {expandedAuthor === review.author
-                        ? "Read less"
-                        : "Read more"}
-                    </button>
-                  )}
+                  <ReviewQuote
+                    id={`review-${idx}`}
+                    quote={review.quote}
+                    isExpanded={isExpanded}
+                    onToggle={() =>
+                      setExpandedAuthor(isExpanded ? null : review.author)
+                    }
+                  />
 
                   <div className="grow" />
 

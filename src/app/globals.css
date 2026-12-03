@@ -413,6 +413,17 @@ html {
 .reviews-slider .swiper-wrapper {
   align-items: stretch;
 }
+@keyframes reviewTailReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.review-tail-reveal {
+  animation: reviewTailReveal 0.35s ease-out both;
+}
 .experience-highlight {
   border-right: 1px solid var(--sand-border);
 }
