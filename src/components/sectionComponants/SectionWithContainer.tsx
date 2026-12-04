@@ -11,6 +11,7 @@ interface SectionWithContainerProps {
   containerStyle?: React.CSSProperties;
   sectionStyle?: React.CSSProperties;
   defaultPadding?: boolean;
+  reveal?: boolean;
   sectionProps?: React.HTMLAttributes<HTMLElement>;
   containerProps?: React.HTMLAttributes<HTMLDivElement>;
 }
@@ -24,6 +25,7 @@ const SectionWithContainer: React.FC<SectionWithContainerProps> = ({
   containerStyle = {},
   children,
   defaultPadding = true,
+  reveal = true,
   sectionProps = {},
   containerProps = {},
 }) => {
@@ -33,6 +35,7 @@ const SectionWithContainer: React.FC<SectionWithContainerProps> = ({
       sectionClassName={sectionClassName}
       style={sectionStyle}
       defaultPadding={defaultPadding}
+      reveal={reveal}
       {...sectionProps}
     >
       <Container

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
@@ -21,7 +21,7 @@ interface ImageBannerProps {
 }
 
 const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
-  const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const images =
@@ -29,40 +29,97 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
       ? hero.images
       : ["/dd/banner.png", "/dd/banner.png", "/dd/banner.png"];
 
+  const count = images.length;
+  const loopImages = count > 1 ? [...images, ...images] : images;
+  const slidesKey = images.join("|");
+
+  const normalizeIndex = (idx: number) =>
+    count > 0 ? ((idx % count) + count) % count : 0;
+
+  const handleDotClick = (targetIdx: number) => {
+    const swiper = swiperRef.current;
+    if (!swiper || swiper.destroyed || count <= 1) return;
+
+    const currentIdx = normalizeIndex(swiper.realIndex);
+    const steps = (targetIdx - currentIdx + count) % count;
+    if (steps === 0) return;
+
+    setActiveIndex(targetIdx);
+
+    const findAhead = () =>
+      swiper.slides.findIndex(
+        (slideEl, domIdx) =>
+          domIdx > swiper.activeIndex &&
+          normalizeIndex(
+            Number(slideEl.getAttribute("data-swiper-slide-index") ?? -1)
+          ) === targetIdx
+      );
+
+    const targetFromAhead = findAhead();
+    if (targetFromAhead !== -1) {
+      swiper.slideTo(targetFromAhead, 800);
+      return;
+    }
+
+    const backIdx = swiper.activeIndex - count;
+    if (backIdx >= 0) {
+      swiper.slideTo(backIdx, 0, false, true);
+      requestAnimationFrame(() => {
+        if (swiper.destroyed) return;
+        const nextDomIdx = findAhead();
+        swiper.slideTo(nextDomIdx !== -1 ? nextDomIdx : backIdx + steps, 800);
+      });
+    } else {
+      swiper.slideToLoop(targetIdx, 800);
+    }
+  };
+
   return (
     <Section
       defaultPadding={false}
-      sectionClassName="relative w-full h-[650px] sm:h-[720px] lg:h-[800px] overflow-hidden"
+      reveal={false}
+      sectionClassName="relative w-full h-[650px] sm:h-[720px] lg:h-[800px] overflow-hidden group"
     >
       {/* Background Swiper */}
-      <Swiper
-        modules={[Autoplay]}
-        slidesPerView={1}
-        spaceBetween={0}
-        loop={true}
-        speed={1000}
-        autoplay={{
-          delay: 4000,
-          disableOnInteraction: false,
-        }}
-        onSwiper={(swiper) => setSwiperInstance(swiper)}
-        onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-        className="absolute inset-0 w-full h-full"
-      >
-        {images.map((img, idx) => (
-          <SwiperSlide key={idx} className="relative w-full h-full">
-            <Image
-              src={img}
-              alt={`Destinn Dhela Retreat Banner ${idx + 1}`}
-              fill
-              priority={idx === 0}
-              className="object-cover object-center"
-            />
-            {/* Gradient Overlay */}
-            {/* <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/40" /> */}
-          </SwiperSlide>
-        ))}
-      </Swiper>
+      <div className="absolute inset-0 w-full h-full">
+        <Swiper
+          key={slidesKey}
+          modules={[Autoplay]}
+          slidesPerView={1}
+          spaceBetween={0}
+          loop={count > 1}
+          grabCursor={true}
+          speed={1000}
+          autoplay={{
+            delay: 4000,
+            disableOnInteraction: false,
+          }}
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+            setActiveIndex(normalizeIndex(swiper.realIndex));
+          }}
+          onSlideChange={(swiper) =>
+            setActiveIndex(normalizeIndex(swiper.realIndex))
+          }
+          onRealIndexChange={(swiper) =>
+            setActiveIndex(normalizeIndex(swiper.realIndex))
+          }
+          className="w-full h-full"
+        >
+          {loopImages.map((img, idx) => (
+            <SwiperSlide key={`${img}-${idx}`} className="relative w-full h-full overflow-hidden">
+              <Image
+                src={img}
+                alt={`Destinn Dhela Retreat Banner ${(idx % count) + 1}`}
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
 
       {/* Hero Content */}
       <div className="absolute inset-0 z-20 flex flex-col items-center justify-center lg:justify-start text-center pt-10 sm:pt-14 lg:pt-[281px] pb-6 sm:pb-8 lg:pb-0 pointer-events-none select-text px-3 sm:px-0">
@@ -89,28 +146,26 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
       </div>
 
       {/* Pagination Dots */}
-      <div className="absolute bottom-6 sm:bottom-8 lg:bottom-10 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-[8px] w-[52px] h-[12px]">
-        {images.map((_, idx) => (
-          <button
-            key={idx}
-            type="button"
-            onClick={() => {
-              if (swiperInstance) {
-                swiperInstance.slideToLoop(idx);
-                setActiveIndex(idx);
-              }
-            }}
-            aria-label={`Go to slide ${idx + 1}`}
-            className={`cursor-pointer transition-all duration-300 flex items-center justify-center p-0 m-0 w-3 h-3 ${
-              activeIndex === idx
-                ? "opacity-100 scale-110"
-                : "opacity-40 hover:opacity-80 scale-100"
-            }`}
-          >
-            <BannerDotIcon className="w-3 h-3" />
-          </button>
-        ))}
-      </div>
+      {images.length > 1 && (
+        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center gap-1">
+          {images.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => handleDotClick(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              aria-current={activeIndex === idx ? "true" : undefined}
+              className={`cursor-pointer transition-all duration-300 flex items-center justify-center p-1.5 m-0 ${
+                activeIndex === idx
+                  ? "opacity-100 scale-125"
+                  : "opacity-45 hover:opacity-85 scale-100"
+              }`}
+            >
+              <BannerDotIcon className="w-2.5 h-2.5 drop-shadow-sm" />
+            </button>
+          ))}
+        </div>
+      )}
     </Section>
   );
 };

@@ -4,7 +4,12 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { DiningProps } from "./pagedata";
 import SectionActionButtons from "@/src/components/buttons/SectionActionButtons";
-import { ForkIcon, CharmIcon, BtnNextIcon, BtnPrevIcon } from "@/src/utils/icons";
+import {
+  ForkIcon,
+  CharmIcon,
+  BtnNextIcon,
+  BtnPrevIcon,
+} from "@/src/utils/icons";
 import { SectionWithContainer } from "@/src/components/sectionComponants";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
@@ -25,49 +30,49 @@ export const Dining: React.FC<Props> = ({ data }) => {
     data.images && data.images.length > 0
       ? data.images
       : data.image
-      ? [data.image, "/new/rooftop.webp"]
-      : ["/new/restaurant.webp", "/new/rooftop.webp"];
+        ? [data.image, "/food&together-sir-jim.webp"]
+        : ["/new/restaurant.webp", "/food&together-sir-jim.webp"];
 
   return (
     <SectionWithContainer
       sectionId="dining"
-      sectionClassName="bg-bg-sand border-b border-sand-border/70"
+      sectionClassName="bg-[#131C15] text-[#FAF6EE] border-b border-[#2B3B2E]"
       defaultPadding={false}
       containerClassName="pt-12 sm:pt-16 md:pt-[87px] pb-12 sm:pb-16 md:pb-[135px]"
     >
       {/* Mobile Header */}
       <div className="lg:hidden flex flex-col mb-6">
-        <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-tertiary font-normal font-dm-sans">
+        <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-dm-sans">
           {data.tag}
         </p>
 
         <h2
-          className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl text-primary leading-tight"
+          className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl text-[#FAF6EE] leading-tight"
           dangerouslySetInnerHTML={{ __html: data.heading }}
         />
       </div>
 
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-8 sm:gap-10 lg:gap-[76px]">
+      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-12">
         {/* Details & Actions */}
-        <div className="w-full lg:w-[596px] shrink-0 flex flex-col order-2 lg:order-1">
+        <div className="w-full min-w-0 flex flex-col order-2 lg:order-1">
           {/* Desktop Header */}
           <div className="hidden lg:flex flex-col">
-            <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-tertiary font-normal font-dm-sans">
+            <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-dm-sans">
               {data.tag}
             </p>
 
             <h2
-              className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-primary leading-tight lg:leading-[48px]"
+              className="mt-[8px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-[#FAF6EE] leading-tight lg:leading-[48px]"
               dangerouslySetInnerHTML={{ __html: data.heading }}
             />
 
-            <p className="mt-[40px] text-base sm:text-[18px] text-body-text font-dm-sans font-normal leading-[26px]">
+            <p className="mt-[40px] text-base sm:text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-[26px]">
               {data.description}
             </p>
           </div>
 
           {/* Mobile Description */}
-          <p className="lg:hidden mt-0 text-base sm:text-[18px] text-body-text font-dm-sans font-normal leading-[26px]">
+          <p className="lg:hidden mt-0 text-base sm:text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-[26px]">
             {data.description}
           </p>
 
@@ -76,30 +81,24 @@ export const Dining: React.FC<Props> = ({ data }) => {
             {data.outlets.map((outlet, idx) => (
               <div
                 key={idx}
-                className={`w-full sm:w-[284px] sm:h-[258px] pt-[27px] border-t-2 flex flex-col ${
+                className={`w-full min-w-0 sm:flex-1 pt-[27px] border-t-2 flex flex-col ${
                   outlet.type === "dining"
-                    ? "border-primary"
-                    : "border-secondary"
+                    ? "border-[#FAF6EE]/40"
+                    : "border-[#E8BD3A]"
                 }`}
               >
                 {/* Icon */}
-                <div className="w-6 h-6 flex items-center justify-start">
+                <div className="w-6 h-6 flex items-center justify-start text-[#E8BD3A]">
                   {outlet.type === "dining" ? <ForkIcon /> : <CharmIcon />}
                 </div>
 
-                <h3
-                  className={`mt-[28px] font-varela font-normal text-[24px] leading-[32px] capitalize ${
-                    outlet.type === "dining"
-                      ? "text-primary"
-                      : "text-dark-main"
-                  }`}
-                >
+                <h3 className="mt-[28px] font-varela font-normal text-[24px] leading-[32px] capitalize text-[#FAF6EE]">
                   {outlet.title}
                 </h3>
-                <p className="mt-[8px] font-dm-sans font-normal italic text-[14px] leading-[20px] text-tertiary">
+                <p className="mt-[8px] font-dm-sans font-normal italic text-[14px] leading-[20px] text-[#E8BD3A]">
                   {outlet.subtitle}
                 </p>
-                <p className="mt-[21px] font-inter font-normal not-italic text-[12.9px] leading-[20px] text-body-light">
+                <p className="mt-[21px] font-inter font-normal not-italic text-[14px] leading-[20px] text-[#C9D1C8]">
                   {outlet.description}
                 </p>
               </div>
@@ -108,17 +107,19 @@ export const Dining: React.FC<Props> = ({ data }) => {
 
           {/* Action Buttons */}
           <div className="mt-[38px] flex justify-center lg:justify-start w-full">
-            <SectionActionButtons section="Dining" />
+            <SectionActionButtons section="Dining" theme="dark" />
           </div>
         </div>
 
         {/* Dining Image Slider */}
-        <div className="relative w-full max-w-[648px] lg:w-[648px] shrink-0 h-[320px] sm:h-[460px] lg:h-[655px] rounded-[8px] overflow-hidden shadow-sm order-1 lg:order-2 group">
+        <div className="relative w-full min-w-0 h-[320px] sm:h-[460px] lg:h-[655px] rounded-2xl overflow-hidden shadow-sm order-1 lg:order-2 group">
           <Swiper
+            key={images.join("|")}
             modules={[Navigation, Autoplay]}
             slidesPerView={1}
             spaceBetween={0}
             loop={images.length > 1}
+            grabCursor={true}
             speed={800}
             autoplay={{
               delay: 4000,
@@ -126,15 +127,16 @@ export const Dining: React.FC<Props> = ({ data }) => {
             }}
             onSwiper={(swiper) => setSwiperInstance(swiper)}
             onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-            className="w-full h-full rounded-[8px]"
+            className="w-full h-full rounded-2xl"
           >
             {images.map((img, idx) => (
-              <SwiperSlide key={idx} className="relative w-full h-full">
+              <SwiperSlide key={idx} className="relative w-full h-full overflow-hidden">
                 <Image
                   src={img}
                   alt={`Dining at Destinn Dhela ${idx + 1}`}
                   fill
-                  className="object-cover object-center rounded-[8px]"
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  className="object-cover object-center rounded-2xl transition-transform duration-700 ease-out group-hover:scale-105"
                   priority={idx === 0}
                 />
               </SwiperSlide>
@@ -191,4 +193,3 @@ export const Dining: React.FC<Props> = ({ data }) => {
 };
 
 export default Dining;
-
