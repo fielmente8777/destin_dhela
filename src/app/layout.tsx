@@ -35,6 +35,23 @@ export const metadata: Metadata = {
   title: "Destinn Dhela | Jim Corbett",
   description:
     "Leave the city behind. Let the forest set the pace. A boutique luxury escape on Destinn Dhela Road, Jim Corbett.",
+  icons: {
+    icon: [
+      { url: "/favicon_io/favicon.ico" },
+      { url: "/favicon_io/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon_io/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon_io/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    ],
+    shortcut: ["/favicon_io/favicon.ico"],
+    apple: [
+      {
+        url: "/favicon_io/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
+  manifest: "/favicon_io/manifest.webmanifest",
 };
 
 export default function RootLayout({

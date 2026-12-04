@@ -21,16 +21,15 @@ const LandingNavbar = () => {
     <header className="absolute top-[15px] left-0 right-0 z-40 w-full bg-transparent">
       <Container className="flex items-center justify-between">
         {/* Logo */}
-        <div className="w-[115px] h-[60px] sm:w-[152px] sm:h-[80px] bg-white rounded-2xl p-0 shadow-md flex items-center justify-center border border-white/60 shrink-0 overflow-hidden">
-          <div className="relative w-full h-full flex items-center justify-center">
-            <Image
-              src={landingPageData.hero.logo || "/dd/Logo1.jpeg"}
-              alt="Destinn Dhela Logo"
-              fill
-              priority
-              className="object-contain"
-            />
-          </div>
+        <div className="bg-white rounded-lg sm:rounded-xl p-1 sm:p-1.5 shadow-md flex items-center justify-center border border-white/60 shrink-0 overflow-hidden">
+          <Image
+            src={landingPageData.hero.logo || "/destinn-dhela-logo.png"}
+            alt="Destinn Dhela Logo"
+            width={1257}
+            height={296}
+            priority
+            className="w-[115px] sm:w-[152px] h-auto object-contain"
+          />
         </div>
 
         {/* Action Buttons */}

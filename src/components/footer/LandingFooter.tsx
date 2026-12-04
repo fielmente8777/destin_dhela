@@ -17,7 +17,7 @@ interface Props {
 
 export const LandingFooter: React.FC<Props> = ({
   data,
-  heroLogo = "/dd/Logo1.jpeg",
+  heroLogo = "/destinn-dhela-logo.png",
   benefits = "Save 15% when you book direct + free complimentary breakfast",
 }) => {
   const phones = Array.from(
@@ -46,15 +46,14 @@ export const LandingFooter: React.FC<Props> = ({
       >
         {/* Logo */}
         <div className="flex items-center">
-          <div className="relative w-[198px] h-[104px] bg-white rounded-2xl p-0 flex items-center justify-center shrink-0 overflow-hidden">
-            <div className="relative w-full h-full">
-              <Image
-                src={heroLogo}
-                alt="Destinn Dhela Logo"
-                fill
-                className="object-contain"
-              />
-            </div>
+          <div className="bg-white rounded-xl p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+            <Image
+              src={heroLogo}
+              alt="Destinn Dhela Logo"
+              width={1257}
+              height={296}
+              className="w-[190px] h-auto object-contain"
+            />
           </div>
         </div>
 

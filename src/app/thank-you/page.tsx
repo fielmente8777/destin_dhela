@@ -17,16 +17,15 @@ export default function ThankYou() {
       >
         <div className="flex flex-col gap-6 items-center justify-center text-center max-w-3xl mx-auto w-full">
           {/* Logo */}
-          <div className="max-w-[220px] sm:max-w-sm w-full relative aspect-4/2 bg-white rounded-lg shadow-sm border border-sand-border/50 overflow-hidden flex items-center justify-center p-3">
-            <div className="relative w-full h-full">
-              <Image
-                src={landingPageData.hero.logo || "/dd/Logo1.jpeg"}
-                alt="Destinn Dhela Logo"
-                fill
-                className="object-contain p-2"
-                priority
-              />
-            </div>
+          <div className="max-w-[220px] sm:max-w-[280px] w-full bg-white rounded-xl shadow-sm border border-sand-border/50 overflow-hidden flex items-center justify-center p-1.5">
+            <Image
+              src={landingPageData.hero.logo || "/destinn-dhela-logo.png"}
+              alt="Destinn Dhela Logo"
+              width={1257}
+              height={296}
+              className="w-full h-auto object-contain"
+              priority
+            />
           </div>
 
           {/* Subheading / Tag */}

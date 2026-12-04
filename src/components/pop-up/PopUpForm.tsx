@@ -71,13 +71,13 @@ export default function PopUpForm() {
           <MdClose size={17} />
         </button>
         <div className="mb-2.5 flex justify-center border-b border-[#2E3E31] pb-2.5">
-          <div className="rounded-2xl bg-white px-2 py-0.5 overflow-hidden">
+          <div className="rounded-xl bg-white p-1.5 overflow-hidden">
             <Image
               src={landingPageData.hero.logo}
               alt="Destinn Dhela Retreat"
-              width={136}
-              height={60}
-              className="h-[60px] w-[136px] object-contain"
+              width={1257}
+              height={296}
+              className="w-[144px] h-auto object-contain"
             />
           </div>
         </div>

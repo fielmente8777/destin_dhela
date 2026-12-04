@@ -128,7 +128,7 @@ export interface LandingPageDataProps {
 export const landingPageData: LandingPageDataProps = {
   offer: ["Direct Booking Offer: Save 15% + Free Breakfast"],
   hero: {
-    logo: "/dd/Logo1.jpeg",
+    logo: "/destinn-dhela-logo.png",
     tag: "DESTINN DHELA RETREAT BY JUNGLE DIARIES · JIM CORBETT",
     title:
       'Your Complete <br class="block sm:hidden" /><span class="italic font-fraunces font-bold">Corbett</span><br class="hidden sm:block" /> Getaway',
