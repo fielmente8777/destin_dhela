@@ -17,7 +17,7 @@ export default function ThankYou() {
       >
         <div className="flex flex-col gap-6 items-center justify-center text-center max-w-3xl mx-auto w-full">
           {/* Logo */}
-          <div className="max-w-[220px] sm:max-w-[280px] w-full bg-white rounded-xl shadow-sm border border-sand-border/50 overflow-hidden flex items-center justify-center p-1.5">
+          <div className="max-w-[250px] sm:max-w-[320px] w-full bg-white rounded-xl shadow-sm border border-sand-border/50 overflow-hidden flex items-center justify-center p-1.5">
             <Image
               src={landingPageData.hero.logo || "/destinn-dhela-logo.png"}
               alt="Destinn Dhela Logo"
