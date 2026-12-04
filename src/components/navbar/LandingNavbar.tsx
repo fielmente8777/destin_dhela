@@ -28,7 +28,7 @@ const LandingNavbar = () => {
             width={1257}
             height={296}
             priority
-            className="w-[115px] sm:w-[152px] h-auto object-contain"
+            className="w-[150px] sm:w-[205px] h-auto object-contain"
           />
         </div>
 
