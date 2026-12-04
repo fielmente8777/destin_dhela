@@ -77,7 +77,7 @@ export default function PopUpForm() {
               alt="Destinn Dhela Retreat"
               width={1257}
               height={296}
-              className="w-[144px] h-auto object-contain"
+              className="w-[190px] h-auto object-contain"
             />
           </div>
         </div>

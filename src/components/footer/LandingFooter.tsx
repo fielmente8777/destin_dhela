@@ -52,7 +52,7 @@ export const LandingFooter: React.FC<Props> = ({
               alt="Destinn Dhela Logo"
               width={1257}
               height={296}
-              className="w-[190px] h-auto object-contain"
+              className="w-[220px] sm:w-[245px] h-auto object-contain"
             />
           </div>
         </div>
