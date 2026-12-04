@@ -9,12 +9,12 @@ Thank you!`);
 export const contact = {
   email: "destinndhellaretreat@gmail.com",
   mapUrl:
-    "https://maps.google.com/maps?q=Destinn+Dhela+Retreat+Village+Himmatpur+Dotiyal+Dhela+Road+Ramnagar+Disst+Nainital+Uttarakhand+244715&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    "https://maps.google.com/maps?q=Destinn+Dhela+Retreat+by+Jungle+Diaries,+Ramnagar&ll=29.4004007,79.075197&t=&z=15&ie=UTF8&iwloc=B&output=embed",
   phone: ["+91 92582 34040"],
   address:
     "Village Himmatpur Dotiyal, Dhela Road Ramnagar, Disst Nainital, Uttarakhand 244715",
   addressLink:
-    "https://maps.google.com/?q=Village+Himmatpur+Dotiyal+Dhela+Road+Ramnagar+Disst+Nainital+Uttarakhand+244715",
+    "https://maps.google.com/?q=Destinn+Dhela+Retreat+by+Jungle+Diaries,+Ramnagar",
   socialMedia: {
     facebook: "https://www.facebook.com",
     instagram: "https://www.instagram.com/",

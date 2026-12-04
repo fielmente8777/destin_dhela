@@ -1,53 +1,44 @@
-import type { ReactNode } from "react";
-import "./sliding.title.scss";
-import { Section } from "@/src/components/sectionComponants";
+import {
+  LuBedDouble,
+  LuWaves,
+  LuTelescope,
+  LuTrees,
+  LuUtensils,
+} from "react-icons/lu";
+import { Container, Section } from "@/src/components/sectionComponants";
 
-interface SlidingTitleItem {
-  title: string;
-  icon?: ReactNode;
-}
-
-const SliderDiamondIcon = () => (
-  <svg
-    width={12}
-    height={12}
-    viewBox="0 0 12 12"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="shrink-0"
-  >
-    <path
-      d="M5.54396 11.077L-3.51258e-05 5.544L5.54396 3.57628e-07L11.077 5.544L5.54396 11.077ZM5.54396 10.076L10.076 5.544L5.54396 1.001L1.01196 5.544L5.54396 10.076ZM5.54396 7.843L3.23397 5.544L5.54396 3.234L7.85397 5.544L5.54396 7.843Z"
-      fill="#614B33"
-    />
-  </svg>
-);
+const icons = [LuBedDouble, LuWaves, LuTelescope, LuTrees, LuUtensils];
 
 export default function SlidingTitle({
   items,
-  ariaHidden = false,
 }: {
-  items: SlidingTitleItem[];
-  ariaHidden?: boolean;
+  items: { title: string }[];
 }) {
-  const titles = [...items, ...items, ...items, ...items];
-
   return (
     <Section
       defaultPadding={false}
-      sectionClassName="relative overflow-hidden border-y border-tertiary bg-bg-main py-[13px] text-primary w-full font-dm-sans text-[16px] leading-[24px] font-normal"
-      {...({ "aria-hidden": ariaHidden } as any)}
+      sectionClassName="bg-[#EADCC0] border-y border-sand-border py-8 sm:py-10"
     >
-      <div className="marquee-wrapper">
-        <div className="marquee-track flex items-center">
-          {titles.map((item, i) => (
-            <span key={i} className="marquee-item shrink-0 flex items-center">
-              <SliderDiamondIcon />
-              <span>{item.title}</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      <Container>
+        <ul className="flex flex-wrap lg:flex-nowrap items-stretch justify-center gap-3.5 sm:gap-4">
+          {items.map((item, index) => {
+            const Icon = icons[index % icons.length];
+            return (
+              <li
+                key={item.title}
+                className="group flex w-full min-[480px]:w-[calc(50%-7px)] md:w-[calc(33.333%-11px)] lg:w-auto lg:flex-1 min-w-0 flex-col items-center justify-start rounded-2xl border border-[#2B3B2E] bg-[#131C15] px-5 py-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E8BD3A]/50 hover:shadow-md"
+              >
+                <span className="mb-4 flex size-12 shrink-0 items-center justify-center rounded-full border border-[#E8BD3A]/40 bg-[#E8BD3A]/15 text-[#E8BD3A] transition-transform duration-300 group-hover:scale-105">
+                  <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                </span>
+                <p className="max-w-[210px] font-dm-sans text-sm font-medium leading-6 text-[#FAF6EE] sm:text-base">
+                  {item.title}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </Container>
     </Section>
   );
 }

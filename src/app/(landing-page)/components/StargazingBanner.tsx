@@ -1,66 +1,49 @@
-"use client";
-
-import React from "react";
 import Image from "next/image";
-import { StargazingBannerProps } from "./pagedata";
+import type { StargazingBannerProps } from "./pagedata";
 import { MoonIcon } from "@/src/utils/icons";
-import { Container, Section } from "@/src/components/sectionComponants";
+import { Section } from "@/src/components/sectionComponants";
 
-interface Props {
-  data: StargazingBannerProps;
-}
-
-export const StargazingBanner: React.FC<Props> = ({ data }) => {
+export function StargazingBanner({ data }: { data: StargazingBannerProps }) {
   return (
     <Section
       id="stargazing-banner"
       defaultPadding={false}
-      sectionClassName="relative w-full overflow-hidden border-b border-[#2D3F23]"
+      sectionClassName="bg-[#EADCC0]"
     >
-      {/* Background Image (Full Section Width) */}
-      <div className="absolute inset-0 w-full h-full">
-        <Image
-          src={data.image}
-          alt="Stargazing at Destinn Dhela"
-          fill
-          className="object-cover object-center"
-        />
-        {/* Gradient Overlay */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(0deg, rgba(17, 16, 5, 0.88) 0%, rgba(17, 16, 5, 0.18) 72%)",
-          }}
-        />
-      </div>
-
-      {/* Content constrained within Container */}
-      <Container className="relative z-10 pt-16 sm:pt-24 md:pt-[256px] pb-12 sm:pb-16 md:pb-[75px]">
-        <div className="max-w-2xl flex flex-col text-left">
-          {/* Icon */}
-          <div>{MoonIcon()}</div>
-
-          {/* Tag */}
-          <p className="mt-[20px] text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#E2DDD4] font-normal font-dm-sans">
-            {data.tag}
-          </p>
-
-          {/* Heading */}
-          <h2
-            className="mt-[4px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-[#FCFAF6] leading-tight lg:leading-[48px]"
-            dangerouslySetInnerHTML={{ __html: data.heading }}
-          />
-
-          {/* Description */}
-          <p
-            className="mt-[34px] text-sm sm:text-[16px] leading-[24px] text-[#E2DDD4] font-dm-sans font-normal"
-            dangerouslySetInnerHTML={{ __html: data.description }}
+      <div className="signature-experience relative isolate overflow-hidden border-y border-sand-border bg-[#EADCC0] group">
+        <div className="signature-experience-image absolute inset-0">
+          <Image
+            src={data.image}
+            alt="Stargazing at Destinn Dhela"
+            fill
+            sizes="100vw"
+            className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
           />
         </div>
-      </Container>
+        <div className="signature-experience-fade absolute inset-0" />
+        <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-14 relative z-10 flex h-full items-start lg:items-center">
+          <div className="signature-experience-copy flex w-full flex-col items-start py-10 lg:max-w-[636px] lg:py-12">
+            <span aria-hidden="true" className="mb-5">
+              <MoonIcon />
+            </span>
+            <p className="mb-5 rounded border border-[#8F6226]/35 bg-[#EADCC0]/90 px-4 py-2 font-dm-sans text-xs font-medium leading-5 tracking-[1.5px] text-[#8F6226] sm:text-sm">
+              {data.tag}
+            </p>
+            <h2
+              className="heading-h2 text-[#1E3824] [&_br]:hidden"
+              dangerouslySetInnerHTML={{
+                __html: data.heading.replace(/<br\s*\/?\s*>/g, " "),
+              }}
+            />
+            <p
+              className="mt-6 max-w-xl font-dm-sans text-base leading-7 text-[#374238] sm:text-lg [&_br]:hidden"
+              dangerouslySetInnerHTML={{ __html: data.description }}
+            />
+          </div>
+        </div>
+      </div>
     </Section>
   );
-};
+}
 
 export default StargazingBanner;
