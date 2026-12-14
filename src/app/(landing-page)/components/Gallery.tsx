@@ -26,13 +26,13 @@ export function Gallery({ data }: { data: GalleryProps }) {
     >
       <Container>
         <div className="mb-7 text-center sm:mb-9">
-          <p className="mb-3 font-dm-sans text-sm font-medium tracking-[2px] text-[#8F6226]">
+          <p className="mb-3 font-dm-sans text-[16px] font-medium tracking-[2px] text-[#8F6226]">
             {data.tag}
           </p>
-          <h2 className="heading-h2 !text-2xl text-[#1E3824] sm:!text-[32px] sm:!leading-10">
+          <h2 className="heading-h2 text-[#1E3824]">
             {data.heading}
           </h2>
-          <p className="mt-3 font-manrope text-base text-[#374238]">
+          <p className="mt-3 font-manrope text-[18px] text-[#374238]">
             {data.subtext}
           </p>
         </div>

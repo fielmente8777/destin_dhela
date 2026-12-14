@@ -10,6 +10,8 @@ export interface BookingFormData {
   countryCode: string;
   phone: string;
   email: string;
+  adults?: string;
+  children?: string;
   checkIn?: string;
   checkOut?: string;
   message?: string;
@@ -42,6 +44,8 @@ const initialFormData: BookingFormData = {
   countryCode: "+91",
   phone: "",
   email: "",
+  adults: "2",
+  children: "0",
   checkIn: "",
   checkOut: "",
   message: "",
@@ -171,6 +175,12 @@ export const useBookingForm = ({
       if (includeCheckOut && formData.checkOut) {
         descriptionParts.push(`Check-out: ${formData.checkOut}`);
       }
+      const adultsCount = Number(formData.adults || 2);
+      const childrenCount = Number(formData.children || 0);
+      const guestSummary = `${adultsCount} ${adultsCount === 1 ? "Adult" : "Adults"}${
+        childrenCount > 0 ? `, ${childrenCount} ${childrenCount === 1 ? "Child" : "Children"}` : ""
+      }`;
+      descriptionParts.push(`Guests: ${guestSummary}`);
       if (includeMessage && formData.message) {
         descriptionParts.push(`Message: ${formData.message}`);
       }

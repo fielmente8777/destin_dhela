@@ -75,7 +75,7 @@ export const SafariStargazing: React.FC<Props> = ({ data }) => {
                   <h3 className="font-varela font-normal capitalize text-[20px] leading-[26px] text-[#1E3824]">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-[14px] leading-[20px] font-dm-sans font-normal text-[#374238]">
+                  <p className="mt-1 text-[18px] leading-relaxed font-dm-sans font-normal text-[#374238]">
                     {item.description}
                   </p>
                 </div>

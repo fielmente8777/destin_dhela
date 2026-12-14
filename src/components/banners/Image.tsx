@@ -138,7 +138,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
 
             {/* Description */}
             <p
-              className="mt-[12px] w-full font-dm-sans font-normal text-[13.5px] min-[375px]:text-[14px] min-[400px]:text-[15px] sm:text-[18px] leading-[22px] sm:leading-[26px] text-white text-center max-w-2xl mx-auto drop-shadow-sm px-2 sm:px-0"
+              className="mt-[12px] w-full font-dm-sans font-normal text-[18px] leading-[26px] text-white text-center max-w-2xl mx-auto drop-shadow-sm px-2 sm:px-0"
               dangerouslySetInnerHTML={{ __html: hero.description }}
             />
           </div>

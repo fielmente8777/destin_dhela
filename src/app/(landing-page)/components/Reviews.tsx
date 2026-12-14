@@ -111,7 +111,7 @@ function ReviewQuote({
     >
       <blockquote
         id={id}
-        className="mt-1 font-dm-sans text-[16px] leading-relaxed text-[#374238]"
+        className="mt-1 font-dm-sans text-[18px] leading-relaxed text-[#374238]"
       >
         {head}
         {isTruncated && (
@@ -160,11 +160,11 @@ export function Reviews() {
     >
       <Container>
         <div className="mb-8 border-b border-[#2E3E31] pb-6 sm:mb-10">
-          <p className="mb-2 font-dm-sans text-sm font-medium tracking-[2.3px] uppercase text-[#E8BD3A]">
+          <p className="mb-2 font-dm-sans text-[16px] font-medium tracking-[2.3px] uppercase text-[#E8BD3A]">
             GUESTS REVIEWS
           </p>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="heading-h2 !text-2xl text-[#FAF6EE] sm:!text-[36px] sm:!leading-[44px]">
+            <h2 className="heading-h2 text-[#FAF6EE]">
               Stories From The Stay
             </h2>
             <div className="inline-flex items-center gap-3 rounded-full border border-[#E8BD3A]/30 bg-[#1B281E] px-4 py-2 text-[#FAF6EE] shadow-sm">

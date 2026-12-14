@@ -66,13 +66,13 @@ export const Dining: React.FC<Props> = ({ data }) => {
               dangerouslySetInnerHTML={{ __html: data.heading }}
             />
 
-            <p className="mt-[40px] text-base sm:text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-[26px]">
+            <p className="mt-[40px] text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-[26px]">
               {data.description}
             </p>
           </div>
 
           {/* Mobile Description */}
-          <p className="lg:hidden mt-0 text-base sm:text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-[26px]">
+          <p className="lg:hidden mt-0 text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-[26px]">
             {data.description}
           </p>
 
@@ -98,7 +98,7 @@ export const Dining: React.FC<Props> = ({ data }) => {
                 <p className="mt-[8px] font-dm-sans font-normal italic text-[14px] leading-[20px] text-[#E8BD3A]">
                   {outlet.subtitle}
                 </p>
-                <p className="mt-[21px] font-inter font-normal not-italic text-[14px] leading-[20px] text-[#C9D1C8]">
+                <p className="mt-[21px] font-inter font-normal not-italic text-[18px] leading-relaxed text-[#C9D1C8]">
                   {outlet.description}
                 </p>
               </div>

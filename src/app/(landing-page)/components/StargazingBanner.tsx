@@ -26,7 +26,7 @@ export function StargazingBanner({ data }: { data: StargazingBannerProps }) {
             <span aria-hidden="true" className="mb-5">
               <MoonIcon />
             </span>
-            <p className="mb-5 rounded border border-[#8F6226]/35 bg-[#EADCC0]/90 px-4 py-2 font-dm-sans text-xs font-medium leading-5 tracking-[1.5px] text-[#8F6226] sm:text-sm">
+            <p className="mb-5 rounded border border-[#8F6226]/35 bg-[#EADCC0]/90 px-4 py-2 font-dm-sans text-[16px] font-medium leading-6 tracking-[1.5px] text-[#8F6226]">
               {data.tag}
             </p>
             <h2
@@ -36,7 +36,7 @@ export function StargazingBanner({ data }: { data: StargazingBannerProps }) {
               }}
             />
             <p
-              className="mt-6 max-w-xl font-dm-sans text-base leading-7 text-[#374238] sm:text-lg [&_br]:hidden"
+              className="mt-6 max-w-xl font-dm-sans text-[18px] leading-relaxed text-[#374238] [&_br]:hidden"
               dangerouslySetInnerHTML={{ __html: data.description }}
             />
           </div>
