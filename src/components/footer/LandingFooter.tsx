@@ -33,7 +33,7 @@ export const LandingFooter: React.FC<Props> = ({
         sectionId="booking-form"
         sectionClassName="bg-[#131C15] border-t border-[#2B3B2E]"
         defaultPadding={false}
-        containerClassName="py-6 sm:py-8 flex flex-col"
+        containerClassName="py-6 sm:py-8 flex flex-col !max-w-[1440px] xl:!px-6"
       >
         <BookingFormCard benefits={benefits} />
       </SectionWithContainer>

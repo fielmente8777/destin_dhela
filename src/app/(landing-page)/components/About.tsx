@@ -30,7 +30,7 @@ export const About: React.FC<Props> = ({ data }) => {
         </div>
 
         {/* Description */}
-        <div className="text-[#C9D1C8] text-base md:text-[18px] leading-[26px] font-dm-sans font-normal text-left">
+        <div className="text-[#C9D1C8] text-[18px] leading-[26px] font-dm-sans font-normal text-left">
           <p>{data.description}</p>
         </div>
       </div>
@@ -49,7 +49,7 @@ export const About: React.FC<Props> = ({ data }) => {
             <h3 className="mt-[32px] font-varela font-normal capitalize text-lg sm:text-[24px] leading-[32px] text-[#1E3824]">
               {card.title}
             </h3>
-            <p className="mt-[16px] text-[#374238] text-[14px] leading-[20px] font-dm-sans font-normal">
+            <p className="mt-[16px] text-[#374238] text-[18px] leading-relaxed font-dm-sans font-normal">
               {card.description}
             </p>
           </div>
