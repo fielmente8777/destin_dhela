@@ -70,7 +70,7 @@ export const Faqs: React.FC<Props> = ({ data }) => {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="break-words pb-4 sm:pb-5 pr-2 sm:pr-4 text-base sm:text-[18px] text-[#374238] font-dm-sans font-normal leading-relaxed">
+                      <p className="break-words pb-4 sm:pb-5 pr-2 sm:pr-4 text-[18px] text-[#374238] font-dm-sans font-normal leading-relaxed">
                         {item.a}
                       </p>
                     </div>

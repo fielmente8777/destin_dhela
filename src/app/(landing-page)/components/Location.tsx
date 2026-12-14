@@ -44,13 +44,13 @@ export const Location: React.FC<Props> = ({ data }) => {
               dangerouslySetInnerHTML={{ __html: data.heading }}
             />
 
-            <p className="mt-[16px] text-base sm:text-[18px] text-[#374238] font-dm-sans font-normal leading-[26px]">
+            <p className="mt-[16px] text-[18px] text-[#374238] font-dm-sans font-normal leading-[26px]">
               {data.subtext}
             </p>
           </div>
 
           {/* Mobile Description */}
-          <p className="lg:hidden mt-0 text-base sm:text-[18px] text-[#374238] font-dm-sans font-normal leading-[26px]">
+          <p className="lg:hidden mt-0 text-[18px] text-[#374238] font-dm-sans font-normal leading-[26px]">
             {data.subtext}
           </p>
 
@@ -61,10 +61,10 @@ export const Location: React.FC<Props> = ({ data }) => {
                 key={idx}
                 className="flex items-center justify-between gap-4 pt-[14px] pb-[15px]"
               >
-                <span className="font-dm-sans font-normal text-[16px] leading-[24px] text-[#374238]">
+                <span className="font-dm-sans font-normal text-[18px] leading-[26px] text-[#374238]">
                   {row.place}
                 </span>
-                <span className="font-dm-sans font-medium text-[16px] leading-[24px] text-[#9E7032] shrink-0">
+                <span className="font-dm-sans font-medium text-[18px] leading-[26px] text-[#9E7032] shrink-0">
                   {row.distance}
                 </span>
               </div>

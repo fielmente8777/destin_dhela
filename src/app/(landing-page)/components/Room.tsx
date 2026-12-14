@@ -236,7 +236,7 @@ export const Room: React.FC<Props> = ({ data }) => {
           </div>
 
           {/* Subtext */}
-          <p className="mt-0 lg:mt-[32px] text-base sm:text-[20px] text-[#C9D1C8] font-dm-sans font-normal leading-[30px]">
+          <p className="mt-0 lg:mt-[32px] text-[18px] text-[#C9D1C8] font-dm-sans font-normal leading-relaxed">
             {data.subtext}
           </p>
 
@@ -245,7 +245,7 @@ export const Room: React.FC<Props> = ({ data }) => {
             {data.bullets.map((bullet, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-3 text-sm sm:text-[18px] leading-[26px] text-[#EADCC0] font-dm-sans font-normal"
+                className="flex items-start gap-3 text-[18px] leading-[26px] text-[#EADCC0] font-dm-sans font-normal"
               >
                 <span className="shrink-0 mt-1 text-[#E8BD3A]">
                   <AccommodationIcon />
