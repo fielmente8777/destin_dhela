@@ -156,10 +156,10 @@ export function Reviews() {
     <Section
       id="reviews"
       defaultPadding={false}
-      sectionClassName="bg-[#131C15] text-[#FAF6EE] border-b border-[#2B3B2E] py-12 sm:py-16"
+      sectionClassName="bg-[#131C15] text-[#FAF6EE] border-b border-[#2B3B2E] py-8 sm:py-16"
     >
       <Container>
-        <div className="mb-8 border-b border-[#2E3E31] pb-6 sm:mb-10">
+        <div className="mb-5 border-b border-[#2E3E31] pb-4 sm:mb-10 sm:pb-6">
           <p className="mb-2 font-dm-sans text-[16px] font-medium tracking-[2.3px] uppercase text-[#E8BD3A]">
             GUESTS REVIEWS
           </p>
@@ -215,7 +215,7 @@ export function Reviews() {
             const isExpanded = expandedAuthor === review.author;
             return (
               <SwiperSlide key={`${review.author}-${idx}`} className="!h-auto py-2">
-                <figure className="review-card group flex h-full min-h-[270px] flex-col rounded-2xl border border-[#131C15]/15 bg-[#EADCC0] p-6 text-[#131C15] shadow-md transition-transform duration-300 hover:-translate-y-1">
+                <figure className="review-card group flex h-full min-h-[240px] sm:min-h-[270px] flex-col rounded-2xl border border-[#131C15]/15 bg-[#EADCC0] p-5 sm:p-6 text-[#131C15] shadow-md transition-transform duration-300 hover:-translate-y-1">
                   <div className="mb-4 flex items-center justify-between gap-4">
                     <div
                       className="flex gap-1 text-[#E8BD3A]"

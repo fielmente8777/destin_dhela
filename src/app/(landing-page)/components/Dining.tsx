@@ -38,10 +38,10 @@ export const Dining: React.FC<Props> = ({ data }) => {
       sectionId="dining"
       sectionClassName="bg-[#131C15] text-[#FAF6EE] border-b border-[#2B3B2E]"
       defaultPadding={false}
-      containerClassName="pt-12 sm:pt-16 md:pt-[87px] pb-12 sm:pb-16 md:pb-[135px]"
+      containerClassName="pt-8 sm:pt-14 md:pt-[87px] pb-8 sm:pb-14 md:pb-[135px]"
     >
       {/* Mobile Header */}
-      <div className="lg:hidden flex flex-col mb-6">
+      <div className="lg:hidden flex flex-col mb-4">
         <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-dm-sans">
           {data.tag}
         </p>
@@ -52,7 +52,7 @@ export const Dining: React.FC<Props> = ({ data }) => {
         />
       </div>
 
-      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-12">
+      <div className="grid grid-cols-1 items-center gap-5 sm:gap-10 lg:grid-cols-2 lg:gap-12">
         {/* Details & Actions */}
         <div className="w-full min-w-0 flex flex-col order-2 lg:order-1">
           {/* Desktop Header */}
@@ -77,42 +77,50 @@ export const Dining: React.FC<Props> = ({ data }) => {
           </p>
 
           {/* Outlets */}
-          <div className="mt-8 lg:mt-[40px] flex flex-col sm:flex-row gap-[28px]">
-            {data.outlets.map((outlet, idx) => (
-              <div
-                key={idx}
-                className={`w-full min-w-0 sm:flex-1 pt-[27px] border-t-2 flex flex-col ${
-                  outlet.type === "dining"
-                    ? "border-[#FAF6EE]/40"
-                    : "border-[#E8BD3A]"
-                }`}
-              >
-                {/* Icon */}
-                <div className="w-6 h-6 flex items-center justify-start text-[#E8BD3A]">
-                  {outlet.type === "dining" ? <ForkIcon /> : <CharmIcon />}
-                </div>
-
-                <h3 className="mt-[28px] font-varela font-normal text-[24px] leading-[32px] capitalize text-[#FAF6EE]">
-                  {outlet.title}
-                </h3>
-                <p className="mt-[8px] font-dm-sans font-normal italic text-[14px] leading-[20px] text-[#E8BD3A]">
-                  {outlet.subtitle}
-                </p>
-                <p className="mt-[21px] font-inter font-normal not-italic text-[18px] leading-relaxed text-[#C9D1C8]">
-                  {outlet.description}
-                </p>
+          <div className="mt-5 sm:mt-8 lg:mt-[40px]">
+            <div className="flex items-center gap-3.5" aria-hidden="true">
+              <span className="h-[1.5px] flex-1 sm:flex-[0.86] bg-gradient-to-r from-[#E8BD3A] via-[#E8BD3A]/80 to-[#E8BD3A]/25" />
+              <div className="flex items-center gap-2.5 shrink-0">
+                <span className="size-1.5 rounded-full bg-[#E8BD3A]" />
+                <span className="size-2.5 rotate-45 border border-[#E8BD3A]" />
+                <span className="size-1.5 rounded-full bg-[#E8BD3A]" />
               </div>
-            ))}
+              <span className="h-[1.5px] flex-1 sm:flex-[1.14] bg-gradient-to-l from-[#E8BD3A] via-[#E8BD3A]/80 to-[#E8BD3A]/25" />
+            </div>
+
+            <div className="mt-5 sm:mt-[27px] flex flex-col sm:flex-row gap-5 sm:gap-[28px]">
+              {data.outlets.map((outlet, idx) => (
+                <div
+                  key={idx}
+                  className="w-full min-w-0 sm:flex-1 flex flex-col"
+                >
+                  {/* Icon */}
+                  <div className="w-6 h-6 flex items-center justify-start text-[#E8BD3A]">
+                    {outlet.type === "dining" ? <ForkIcon /> : <CharmIcon />}
+                  </div>
+
+                  <h3 className="mt-3 sm:mt-[28px] font-varela font-normal text-[24px] leading-[32px] capitalize text-[#FAF6EE]">
+                    {outlet.title}
+                  </h3>
+                  <p className="mt-[8px] font-dm-sans font-normal italic text-[14px] leading-[20px] text-[#E8BD3A]">
+                    {outlet.subtitle}
+                  </p>
+                  <p className="mt-2.5 sm:mt-[21px] font-inter font-normal not-italic text-[18px] leading-relaxed text-[#C9D1C8]">
+                    {outlet.description}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="mt-[38px] flex justify-center lg:justify-start w-full">
+          <div className="mt-6 sm:mt-[38px] flex justify-center lg:justify-start w-full">
             <SectionActionButtons section="Dining" theme="dark" />
           </div>
         </div>
 
         {/* Dining Image Slider */}
-        <div className="relative w-full min-w-0 h-[320px] sm:h-[460px] lg:h-[655px] rounded-2xl overflow-hidden shadow-sm order-1 lg:order-2 group">
+        <div className="relative w-full min-w-0 h-[280px] sm:h-[460px] lg:h-[655px] rounded-2xl overflow-hidden shadow-sm order-1 lg:order-2 group">
           <Swiper
             key={images.join("|")}
             modules={[Navigation, Autoplay]}
