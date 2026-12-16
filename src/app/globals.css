@@ -341,6 +341,14 @@ html {
   opacity: 1;
   pointer-events: auto;
 }
+.gallery-carousel .gallery-zoom-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+.gallery-carousel .swiper-slide-active .gallery-zoom-btn {
+  opacity: 0.9;
+  pointer-events: auto;
+}
 @media (min-width: 640px) {
   .gallery-carousel .swiper-slide-prev > div,
   .gallery-carousel .swiper-slide-next > div {
@@ -511,7 +519,7 @@ html {
     grid-column: 1 / -1;
   }
   .booking-field {
-    min-height: 58px;
+    min-height: 48px;
     border-radius: 14px;
     gap: 7px;
   }
@@ -519,11 +527,14 @@ html {
     display: none;
   }
   .booking-submit {
-    min-height: 56px;
+    min-height: 48px;
     border-radius: 14px;
   }
 }
 @media (max-width: 639px) {
+  .gallery-carousel {
+    padding-block: 6px;
+  }
   .gallery-control--prev {
     left: 8px;
   }

@@ -4,7 +4,7 @@ export const guestReviews = [
     author: "gaurav kumar",
     rating: 5,
     quote:
-      "Had a wonderful stay at this beautiful new family-friendly resort in Jim Corbett! The location is peaceful, the ambience is lovely, and the hospitality is warm and welcoming. A perfect place to relax, enjoy nature, and spend quality time with family. Highly recommended for a refreshing getaway! 🌿 💗",
+      "Had a wonderful stay at this beautiful new family friendly resort in Jim Corbett! The location is peaceful, the ambience is lovely, and the hospitality is warm and welcoming. A perfect place to relax, enjoy nature, and spend quality time with family. Highly recommended for a refreshing getaway! 🌿 💗",
   },
   {
     author: "jcrgmassociation",

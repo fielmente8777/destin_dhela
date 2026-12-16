@@ -4,7 +4,7 @@ import Image from "next/image";
 import { landingPageData } from "../(landing-page)/components/pagedata";
 
 export const metadata = {
-  title: "Thank You | Destinn Dhela - Jim Corbett",
+  title: "Thank You | Destinn Dhela, Jim Corbett",
   description: "Thank you for reaching out to Destinn Dhela. We will get back to you shortly.",
 };
 

@@ -21,7 +21,6 @@ export const Room: React.FC<Props> = ({ data }) => {
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
   const [thumbSwiper, setThumbSwiper] = useState<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [portraitMap, setPortraitMap] = useState<Record<string, boolean>>({});
   const prevIndexRef = useRef(0);
 
   const images =
@@ -47,10 +46,10 @@ export const Room: React.FC<Props> = ({ data }) => {
       sectionId="accommodation"
       sectionClassName="bg-[#131C15] text-[#FAF6EE] border-b border-[#2B3B2E]"
       defaultPadding={false}
-      containerClassName="pt-12 sm:pt-16 md:pt-[88px] pb-12 sm:pb-16 md:pb-[88px]"
+      containerClassName="pt-8 sm:pt-14 md:pt-[88px] pb-8 sm:pb-14 md:pb-[88px]"
     >
       {/* Mobile Header */}
-      <div className="lg:hidden flex flex-col mb-6">
+      <div className="lg:hidden flex flex-col mb-4">
         <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#E8BD3A] font-medium font-dm-sans">
           {data.tag}
         </p>
@@ -59,10 +58,10 @@ export const Room: React.FC<Props> = ({ data }) => {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="grid grid-cols-1 items-center gap-5 sm:gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
         {/* Room Image Swiper + Thumbnail Controls */}
         <div className="w-full min-w-0 flex flex-col">
-          <div className="relative w-full h-[360px] sm:h-[460px] lg:h-[580px] rounded-2xl overflow-hidden shadow-sm group">
+          <div className="relative w-full h-[250px] sm:h-[460px] lg:h-[580px] rounded-2xl overflow-hidden shadow-sm group">
             <Swiper
               modules={[Navigation, Autoplay]}
               slidesPerView={1}
@@ -82,35 +81,20 @@ export const Room: React.FC<Props> = ({ data }) => {
               }}
               className="w-full h-full rounded-2xl"
             >
-              {images.map((img, idx) => {
-                const isPortrait = Boolean(portraitMap[img]);
-                return (
-                  <SwiperSlide
-                    key={idx}
-                    className={`relative w-full h-full overflow-hidden rounded-2xl ${
-                      isPortrait ? "bg-black" : ""
-                    }`}
-                  >
-                    <Image
-                      src={img}
-                      alt={`Destinn Dhela Spacious Room ${idx + 1}`}
-                      fill
-                      sizes="(max-width: 1023px) 100vw, 55vw"
-                      onLoad={(e) => {
-                        const { naturalWidth, naturalHeight } = e.currentTarget;
-                        if (naturalHeight > naturalWidth) {
-                          setPortraitMap((prev) =>
-                            prev[img] ? prev : { ...prev, [img]: true }
-                          );
-                        }
-                      }}
-                      className={`${
-                        isPortrait ? "object-contain" : "object-cover"
-                      } object-center rounded-2xl transition-transform duration-700 ease-out group-hover:scale-105`}
-                    />
-                  </SwiperSlide>
-                );
-              })}
+              {images.map((img, idx) => (
+                <SwiperSlide
+                  key={idx}
+                  className="relative w-full h-full overflow-hidden rounded-2xl"
+                >
+                  <Image
+                    src={img}
+                    alt={`Destinn Dhela Spacious Room ${idx + 1}`}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 55vw"
+                    className="object-cover object-center rounded-2xl transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </SwiperSlide>
+              ))}
             </Swiper>
           </div>
 
@@ -241,7 +225,7 @@ export const Room: React.FC<Props> = ({ data }) => {
           </p>
 
           {/* Bullet List */}
-          <ul className="mt-[24px] lg:mt-[32px] space-y-[16px]">
+          <ul className="mt-4 lg:mt-[32px] space-y-2.5 sm:space-y-[16px]">
             {data.bullets.map((bullet, idx) => (
               <li
                 key={idx}
@@ -256,7 +240,7 @@ export const Room: React.FC<Props> = ({ data }) => {
           </ul>
 
           {/* Action Buttons */}
-          <div className="mt-[24px] lg:mt-[32px] flex justify-center lg:justify-start w-full">
+          <div className="mt-5 sm:mt-[24px] lg:mt-[32px] flex justify-center lg:justify-start w-full">
             <SectionActionButtons section="Accommodation" theme="dark" />
           </div>
         </div>

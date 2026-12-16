@@ -78,7 +78,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
     <Section
       defaultPadding={false}
       reveal={false}
-      sectionClassName="relative w-full h-[650px] sm:h-[720px] lg:h-[800px] overflow-hidden group"
+      sectionClassName="relative w-full h-[520px] sm:h-[680px] lg:h-[800px] overflow-hidden group"
     >
       {/* Background Swiper */}
       <div className="absolute inset-0 w-full h-full">
@@ -122,7 +122,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
       </div>
 
       {/* Hero Content */}
-      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center lg:justify-start text-center pt-10 sm:pt-14 lg:pt-[281px] pb-6 sm:pb-8 lg:pb-0 pointer-events-none select-text px-3 sm:px-0">
+      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center lg:justify-start text-center pt-16 sm:pt-14 lg:pt-[281px] pb-10 sm:pb-8 lg:pb-0 pointer-events-none select-text px-3 sm:px-0">
         <Container className="w-full flex flex-col items-center justify-center text-center">
           <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
             {/* Badge */}
@@ -147,7 +147,7 @@ const ImageB: React.FC<ImageBannerProps> = ({ hero }) => {
 
       {/* Pagination Dots */}
       {images.length > 1 && (
-        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center gap-1">
+        <div className="absolute bottom-14 sm:bottom-20 left-1/2 -translate-x-1/2 z-40 flex items-center justify-center gap-1">
           {images.map((_, idx) => (
             <button
               key={idx}
