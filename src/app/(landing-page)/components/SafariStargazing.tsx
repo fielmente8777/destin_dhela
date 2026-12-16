@@ -32,10 +32,10 @@ export const SafariStargazing: React.FC<Props> = ({ data }) => {
       sectionId="safari-stargazing"
       sectionClassName="bg-[#EADCC0] text-[#1E3824] border-b border-sand-border"
       defaultPadding={false}
-      containerClassName="pt-12 sm:pt-14 md:pt-16 pb-12 sm:pb-14 md:pb-16"
+      containerClassName="pt-8 sm:pt-14 md:pt-16 pb-8 sm:pb-14 md:pb-16"
     >
       {/* Mobile Header */}
-      <div className="lg:hidden flex flex-col mb-6">
+      <div className="lg:hidden flex flex-col mb-4">
         <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#8F6226] font-medium font-dm-sans">
           {data.tag}
         </p>
@@ -46,7 +46,7 @@ export const SafariStargazing: React.FC<Props> = ({ data }) => {
         />
       </div>
 
-      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)] lg:gap-10">
+      <div className="grid grid-cols-1 items-center gap-5 sm:gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)] lg:gap-10">
         {/* Itinerary */}
         <div className="w-full min-w-0 flex flex-col order-2 lg:order-1">
           {/* Desktop Header */}
@@ -66,7 +66,7 @@ export const SafariStargazing: React.FC<Props> = ({ data }) => {
             {data.steps.map((item, idx) => (
               <div
                 key={idx}
-                className="border-t border-[#131C15]/20 py-3.5 sm:py-4 last:pb-0 flex items-start gap-4 sm:gap-5"
+                className="border-t border-[#131C15]/20 py-3 sm:py-4 last:pb-0 flex items-start gap-4 sm:gap-5"
               >
                 <span className="text-[12px] leading-[16px] font-inter font-semibold text-[#9E7032] pt-1 shrink-0 w-6">
                   {item.step}

@@ -22,9 +22,9 @@ export const Faqs: React.FC<Props> = ({ data }) => {
       sectionId="faqs"
       sectionClassName="bg-[#EADCC0] text-[#131C15] border-b border-sand-border relative z-10"
       defaultPadding={false}
-      containerClassName="pt-12 sm:pt-16 md:pt-[80px] pb-12 sm:pb-16 md:pb-[72px]"
+      containerClassName="pt-8 sm:pt-14 md:pt-[80px] pb-8 sm:pb-14 md:pb-[72px]"
     >
-      <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:gap-16">
+      <div className="grid grid-cols-1 items-start gap-5 sm:gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:gap-16">
         {/* Heading & Actions */}
         <div className="w-full min-w-0 flex flex-col">
           <p className="text-[16px] leading-[24px] tracking-[2.3px] uppercase text-[#8F6226] font-medium font-dm-sans">
@@ -32,7 +32,7 @@ export const Faqs: React.FC<Props> = ({ data }) => {
           </p>
 
           <h2
-            className="mt-[16px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-[#1E3824] leading-tight lg:leading-[48px]"
+            className="mt-2 sm:mt-[16px] heading-h2 font-varela font-normal capitalize text-2xl sm:text-4xl lg:text-[40px] text-[#1E3824] leading-tight lg:leading-[48px]"
             dangerouslySetInnerHTML={{ __html: data.heading }}
           />
 
@@ -52,7 +52,7 @@ export const Faqs: React.FC<Props> = ({ data }) => {
                   <button
                     type="button"
                     onClick={() => toggleFaq(idx)}
-                    className="w-full pt-[25px] pb-[25px] flex items-center justify-between gap-3 sm:gap-6 text-left cursor-pointer"
+                    className="w-full py-4 sm:pt-[25px] sm:pb-[25px] flex items-center justify-between gap-3 sm:gap-6 text-left cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span className="min-w-0 flex-1 break-words font-varela font-normal text-lg sm:text-xl lg:text-[24px] leading-snug lg:leading-[32px] capitalize text-[#1E3824]">
@@ -81,7 +81,7 @@ export const Faqs: React.FC<Props> = ({ data }) => {
           </div>
 
           {/* Mobile Actions */}
-          <div className="lg:hidden mt-8 sm:mt-10 flex justify-center w-full">
+          <div className="lg:hidden mt-6 sm:mt-10 flex justify-center w-full">
             <SectionActionButtons section="FAQs" className="justify-center" theme="light" />
           </div>
         </div>

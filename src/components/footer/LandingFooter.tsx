@@ -31,9 +31,10 @@ export const LandingFooter: React.FC<Props> = ({
       {/* Booking Form */}
       <SectionWithContainer
         sectionId="booking-form"
-        sectionClassName="bg-[#131C15] border-t border-[#2B3B2E]"
+        reveal={false}
+        sectionClassName="relative z-30 bg-[#131C15] border-t border-[#2B3B2E]"
         defaultPadding={false}
-        containerClassName="py-6 sm:py-8 flex flex-col !max-w-[1440px] xl:!px-6"
+        containerClassName="relative z-30 py-5 sm:py-8 flex flex-col !max-w-[1440px] xl:!px-6"
       >
         <BookingFormCard benefits={benefits} />
       </SectionWithContainer>
@@ -42,7 +43,7 @@ export const LandingFooter: React.FC<Props> = ({
       <SectionWithContainer
         sectionClassName="bg-[#EADCC0] text-[#131C15] border-t border-sand-border"
         defaultPadding={false}
-        containerClassName="pt-[40px] md:pt-[74px] pb-[40px] md:pb-[74px] flex flex-col md:flex-row md:items-start justify-between gap-6 md:gap-8 font-sans"
+        containerClassName="pt-8 md:pt-[74px] pb-8 md:pb-[74px] flex flex-col md:flex-row md:items-start justify-between gap-5 md:gap-8 font-sans"
       >
         {/* Logo */}
         <div className="flex items-center">

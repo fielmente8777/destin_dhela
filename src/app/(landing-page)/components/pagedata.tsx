@@ -138,7 +138,7 @@ export const landingPageData: LandingPageDataProps = {
       "Save 15% when you book direct + free complimentary breakfast",
     images: [
       "/banner-new-dx.webp",
-      "/new/banner2.webp",
+      "/new/new-banner-2.webp",
       "/new/banner3.webp",
       "/new/fac (1) (1)_11zon.jpg",
       "/new/IMG-20261019-WA0046_11zon.jpg",
@@ -150,7 +150,7 @@ export const landingPageData: LandingPageDataProps = {
     { title: "Rooftop Infinity Pool" },
     { title: "Rooftop Stargazing Sessions" },
     { title: "20 min. to Destinn Dhela Safari Gate" },
-    { title: "Kumaoni & Multi-cuisine Dining" },
+    { title: "Kumaoni & Multi Cuisine Dining" },
   ],
   about: {
     tag: "WHY DESTINN DHELA",
@@ -184,9 +184,9 @@ export const landingPageData: LandingPageDataProps = {
     subtext:
       "Fourteen rooms, kept deliberately spacious, so a Corbett stay doesn't feel like a stopover between safaris.",
     bullets: [
-      "Private balcony with forest-facing views",
+      "Private balcony with forest facing views",
       "Modern, contemporary bathrooms",
-      "Lift access & ample on-site parking",
+      "Lift access & ample on site parking",
       "Suited to families, couples and small groups",
     ],
     images: [
@@ -201,8 +201,6 @@ export const landingPageData: LandingPageDataProps = {
       "/new/DSC02884-Edit_11zon.jpg",
       "/new/r2 copy_11zon.jpg",
       "/new/bathroom.webp",
-      "/new/DSC02673-Edit_11zon.jpg",
-      "/new/DSC02851-Edit_11zon.jpg",
     ],
   },
   safariStargazing: {
@@ -211,7 +209,7 @@ export const landingPageData: LandingPageDataProps = {
     image: "/ref-gallery-d.webp",
     images: [
       "/ref-gallery-d.webp",
-      "/new/banner2.webp",
+      "/new/new-banner-2.webp",
       "/new/ref-gallery-k.webp",
       "/new/rooftop-stargazing.jpg",
       "/new/ref-gallery-i.webp",
@@ -234,13 +232,13 @@ export const landingPageData: LandingPageDataProps = {
         step: "03",
         title: "Gather",
         description:
-          "Share Kumaoni favourites, multi-cuisine comfort or an evening at the Sky Grill.",
+          "Share Kumaoni favourites, multi cuisine comfort or an evening at the Sky Grill.",
       },
       {
         step: "04",
         title: "Look Up",
         description:
-          "End the day stargazing with high-resolution astronomical equipment.",
+          "End the day stargazing with high resolution astronomical equipment.",
       },
     ],
   },
@@ -255,7 +253,7 @@ export const landingPageData: LandingPageDataProps = {
     tag: "FOOD & TOGETHERNESS",
     heading: "Good Days Deserve<br />Memorable Meals.",
     description:
-      "Sir Jim's Dining serves multi-cuisine comfort and Kumaoni flavours, while Jim's Sky Grill turns dinner into a rooftop evening. Indoor games, gardens and gathering spaces make room for families and small celebrations.",
+      "Sir Jim's Dining serves multi cuisine comfort and Kumaoni flavours, while Jim's Sky Grill turns dinner into a rooftop evening. Indoor games, gardens and gathering spaces make room for families and small celebrations.",
     image: "/food&together-sir-jim.webp",
     images: [
       "/food&together-sir-jim.webp",
@@ -269,14 +267,14 @@ export const landingPageData: LandingPageDataProps = {
       {
         type: "dining",
         title: "Sir Jim's Dining",
-        subtitle: "A welcoming 30-cover dining room.",
+        subtitle: "A welcoming 30 cover dining room.",
         description:
           "Kumaoni local dishes alongside Indian, Mughlai, Chinese and South Indian favourites, built to work for families and mixed groups alike.",
       },
       {
         type: "grill",
         title: "Jim's Sky Grill",
-        subtitle: "A 35-cover rooftop dining experience.",
+        subtitle: "A 35 cover rooftop dining experience.",
         description:
           "Grilled delicacies served with panoramic mountain and greenery views, Destinn Dhela's evening centrepiece.",
       },
@@ -324,7 +322,7 @@ export const landingPageData: LandingPageDataProps = {
       "/new/fac (1) (1)_11zon.jpg",
       "/new/IMG-20261019-WA0046_11zon.jpg",
       "/new/banner1.webp",
-      "/new/banner2.webp",
+      "/new/new-banner-2.webp",
       "/new/banner3.webp",
     ],
   },
@@ -334,11 +332,11 @@ export const landingPageData: LandingPageDataProps = {
     items: [
       {
         q: "How Far Is Destinn Dhela From The Destinn Dhela Safari Zone?",
-        a: "Destinn Dhela is located just approximately 8 km (around 15-20 minutes drive) from the Destinn Dhela Safari Entrance Gate in Jim Corbett.",
+        a: "Destinn Dhela is located just approximately 8 km (around 15 to 20 minutes drive) from the Destinn Dhela Safari Entrance Gate in Jim Corbett.",
       },
       {
         q: "Is Stargazing Included In The Stay?",
-        a: "Yes! Stargazing sessions with dedicated high-resolution astronomical equipment on our rooftop are accessible for our staying guests.",
+        a: "Yes! Stargazing sessions with dedicated high resolution astronomical equipment on our rooftop are accessible for our staying guests.",
       },
       {
         q: "Do You Host Families And Small Groups?",
@@ -346,7 +344,7 @@ export const landingPageData: LandingPageDataProps = {
       },
       {
         q: "What About Food?",
-        a: "We feature two signature dining options: Sir Jim's Dining (indoor multi-cuisine & Kumaoni flavours) and Jim's Sky Grill (rooftop grilled specialties with mountain views).",
+        a: "We feature two signature dining options: Sir Jim's Dining (indoor multi cuisine & Kumaoni flavours) and Jim's Sky Grill (rooftop grilled specialties with mountain views).",
       },
       {
         q: "How Do I Confirm A Booking?",
