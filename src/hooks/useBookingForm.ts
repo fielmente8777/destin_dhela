@@ -190,22 +190,22 @@ export const useBookingForm = ({
       const description = descriptionParts.join("\n");
 
       const { data } = await axios.post(
-        "https://nexon.eazotel.com/eazotel/addcontacts",
+        "https://gn.eazotel.com/api/v1/public/leads",
         {
-          Domain: formDomain,
-          Name: formData.name,
+          domain: formDomain,
+          name: formData.name,
           email: formData.email,
-          Contact: formData.countryCode + formData.phone,
-          check_in: formData.checkIn,
-          check_out: formData.checkOut,
-          Description: description,
-          created_from: "webform",
-          source_url: typeof window !== "undefined" ? window.location.href : "",
-          hId: formHid,
+          phone: formData.countryCode + formData.phone,
+          checkIn: formData.checkIn,
+          checkOut: formData.checkOut,
+          message: description,
+          source: "webform",
+          sourceUrl: typeof window !== "undefined" ? window.location.href : "",
+          hid: formHid,
         }
       );
 
-      if (data?.Status) {
+      if (data?.success) {
         setSubmitSuccess(true);
         resetForm();
         if (onSubmitSuccess) onSubmitSuccess();
